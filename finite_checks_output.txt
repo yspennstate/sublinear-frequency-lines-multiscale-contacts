@@ -1,0 +1,12 @@
+coefficient check
+  assignments: 6561
+  violations: 0
+  largest Q: 13824
+  Q for all coefficients one: 864
+  one line, different-line sum: 0
+  one line, all products: 36
+  one line, E squared: 16
+geometric check
+  tuples: 4382
+  failures of the comparison: 0
+  failures after deletion: 195

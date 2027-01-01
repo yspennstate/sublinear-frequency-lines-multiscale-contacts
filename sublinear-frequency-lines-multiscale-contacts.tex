@@ -1,0 +1,2518 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{headings}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title[Multiscale contacts]{Sublinear dependence on frequency lines for multiscale contacts}
+
+\author[Y.~Shmalo]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+
+\date{December 2026}
+
+\subjclass[2020]{35Q49, 42B05, 52C10}
+\keywords{Incompressible transport, geometric mixing, bounded
+variation, shear flows, Fourier support, point-line incidences}
+
+\begin{document}
+
+\begin{abstract}
+Let a divergence-free velocity on the two-dimensional torus have
+its nonconstant Fourier modes on at most \(m\) lines through the
+origin. We bound a sum of absolute contacts for weighted quadratic
+minima at dyadic radii by \(Cm^{3/4}\) times the total variation of
+the velocity, for a suitable choice of the penalty. There is no
+restriction on the lengths of the frequencies or the angles between
+the lines. The proof separates a collection of shears of bounded
+total variation from a Lipschitz field whose fourth moment is
+estimated by planar incidences. For transport of a half stripe, the
+bound gives a logarithmic lower bound on the weighted variation
+needed to put positive mass of both colors in small balls on a set
+of centers of prescribed positive area.
+\end{abstract}
+
+\maketitle
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+\section{Introduction}\label{sec:intro}
+
+A shear on the two-dimensional torus has a velocity parallel to
+one fixed direction, and its speed depends only on the transverse
+coordinate. A divergence-free velocity whose nonconstant Fourier
+modes lie on one line through the origin is a shear up to a
+constant vector. When several lines are present at the same time,
+the variation of their sum can be substantially smaller than the
+sum of their variations.
+
+Bressan \cite{Bressan} conjectured that a nearly incompressible
+flow which mixes down to scale \(\varepsilon\) has a spatial
+derivative whose integral over space and time is at least a
+constant multiple of \(\log(1/\varepsilon)\), the constant
+depending on the compressibility bounds. Crippa and De Lellis
+\cite{CrippaDeLellis} proved such a bound when the \(L^1\) norm
+of the derivative in space is replaced by a Lebesgue norm of
+exponent larger than one, and Had\v{z}i\'c, Seeger, Smart and
+Street \cite{HSSS} proved it with the local Hardy space in place
+of \(L^1\). L\'eger \cite{Leger} obtained mixing bounds from a
+logarithmic Sobolev functional when the derivative is integrable
+to a power larger than one, and Iyer, Kiselev and Xu
+\cite{IyerKiselevXu} bounded a negative Sobolev norm of the
+scalar from below under an enstrophy constraint. For general
+velocities of bounded variation Huysmans and Said
+\cite{HuysmansSaid} gave a lower bound for the mixing scale of
+tower exponential type.
+
+Cooperman \cite[Theorem~1 and Section~2]{Cooperman} proved a
+logarithmic lower bound for the cost of mixing by a
+\phantomsection\label{nt:sobolev}\(W^{1,1}\) velocity that is a shear at each time. Here
+\(W^{1,1}\) denotes the space of integrable functions with
+integrable first weak derivatives. The direction
+can change with time. In the unrestricted class, Bou-Rabee and
+Cooperman \cite[Theorem~1.2]{BouCooperman} disproved the
+conjecture. They constructed smooth incompressible flows of cost
+at most \phantomsection\label{nt:priorM}\(CM\) that mix a half
+stripe at scale \(\exp(-M\log M)\), where \(M\) is the scale
+parameter in their construction. Thus a logarithmic lower bound
+needs a restriction on the velocity.
+
+For the initial half stripe on the two-dimensional torus,
+Leccese \cite[Theorem~1.1]{Leccese} proved a lower bound of order
+\(\sqrt{N}/(\log\log N)^{1/4}\) for general divergence-free
+velocities of bounded variation. Here the mixing fractions are
+fixed in every ball and
+\phantomsection\label{nt:priorN}\(N=\log(1/\varepsilon)\).
+His proof uses weighted quadratic minima at several radii.
+We use a version of those minima with a common cap on the prices.
+Our spatial estimate concerns the absolute values of the velocity
+pairings that occur on differentiating the minima.
+
+We prove the following bound for transport. We use the unit torus
+\(\mathbb T^2=\mathbb R^2/\mathbb Z^2\) with normalized area.
+Write \(|Du|_F\) for the variation of the distributional derivative
+with the Frobenius norm.
+
+\begin{theorem}\label{thm:mix}
+Let \(u\in L^1([0,1];BV(\mathbb T^2;\mathbb R^2))\) be
+distributionally divergence free. Suppose that at almost every
+time \phantomsection\label{nt:time}\(t\in[0,1]\) all the nonconstant
+Fourier modes of \(u_t=u(t,\cdot)\) lie on at most
+\phantomsection\label{nt:mt}\(m(t)\) lines through the origin,
+where \(m(t)\ge1\) is finite and measurable. Define the
+\phantomsection\label{nt:action}weighted action \(A_*\) by
+\begin{equation}\label{eq:action}
+ A_*=\int_0^1 m(t)^{3/4}|Du_t|_F(\mathbb T^2)\,dt .
+\end{equation}
+Let \(0\le f\le1\) be a weakly continuous distributional solution
+of the transport equation below. Write
+\phantomsection\label{nt:transport}\(f_t=f(t,\cdot)\) for the density
+at time \(t\), with initial density \(f_0\) and terminal density
+\(f_1\). Here \(\partial_t\) denotes time differentiation and
+\(\operatorname{div}\) spatial divergence, both in distributions.
+Points of the torus are written
+\phantomsection\label{nt:coords}\(x=(x_1,x_2)\), and the equation
+and initial condition are
+\begin{equation}\label{eq:transport}
+ \partial_t f+\operatorname{div}(uf)=0,\qquad
+ f_0=\mathbf1_{\{-1/2<x_2<0\}} .
+\end{equation}
+For \phantomsection\label{nt:epsilon}\(\varepsilon>0\), write
+\(B_\varepsilon(x)\) for the open ball of radius \(\varepsilon\)
+about \(x\). Define the
+\phantomsection\label{nt:eta}area \(\eta\) of the centers at which
+both colors have positive mass by
+\[
+ \eta=\left|\left\{x:
+ 0<\int_{B_\varepsilon(x)} f_1(y)\,dy
+       <|B_\varepsilon(x)|\right\}\right|.
+\]
+For every \phantomsection\label{nt:r}dyadic radius \(r\) with
+\(4\varepsilon\le r\le2^{-10}\), we have
+\begin{equation}\label{eq:mix}
+ \eta\left(1+\left\lfloor
+       \log_2\frac{r}{4\varepsilon}\right\rfloor\right)
+ \le C(r+A_*).
+\end{equation}
+Here \phantomsection\label{nt:round}\(\log_2\) is the logarithm
+to base two and \(\lfloor a\rfloor\) is the greatest integer
+at most \(a\). The constant is absolute.
+\end{theorem}
+
+In particular, for a fixed positive lower bound on \(\eta\) and
+a uniform bound \(m\) on the number of lines, the variation
+integrated in time is at least
+\(c_\eta m^{-3/4}|\log\varepsilon|\) for sufficiently small
+\(\varepsilon\). This follows by taking \(r=2^{-10}\) in
+\eqref{eq:mix}. Neither color needs to occupy a prescribed
+positive fraction of a ball. For a bounded number of lines the
+order \(|\log\varepsilon|\) is attained: Cooperman
+\cite{Cooperman} also gives a flow that alternates at random
+between two shears and mixes exponentially fast.
+Figure~\ref{fig:shears} shows a flow to which the theorem
+applies with \(m=1\).
+
+\begin{figure}[t]
+\centering
+\setlength{\fboxsep}{0pt}
+\fbox{\includegraphics[width=0.22\textwidth]{shear_panel_0.png}}\hfill
+\fbox{\includegraphics[width=0.22\textwidth]{shear_panel_2.png}}\hfill
+\fbox{\includegraphics[width=0.22\textwidth]{shear_panel_4.png}}\hfill
+\fbox{\includegraphics[width=0.22\textwidth]{shear_panel_6.png}}
+\caption{The half stripe of \eqref{eq:transport}, in gray, after
+\(0\), \(2\), \(4\) and \(6\) shears, from left to right. Each
+shear acts for unit time, and the velocities are alternately
+\((\frac12\sin 2\pi x_2,0)\) and
+\((0,\frac12\sin 2\pi x_1)\). At each time the velocity lies on
+one frequency line, so \(m=1\), and the action \(A_*\) equals
+\(0\), \(4\), \(8\) and \(12\). The shading is computed from the
+explicit inverse of the flow.}
+\label{fig:shears}
+\end{figure}
+
+The restriction concerns the Fourier support of the velocity.
+The lines may change with time, and several shears may act
+simultaneously. The estimate uses the variation of the resulting
+field.
+
+A bound with a larger power of \(m\) is immediate. The part of
+the velocity carried by one line is an average of translates of
+the velocity, so its variation is at most that of the velocity.
+Adding the shear estimate of Lemma~\ref{lem:shear} over the
+\(m\) lines bounds the contacts in
+Theorem~\ref{thm:contacts}, for \(Z\ge p\), by a constant times
+\(m\) times the variation. The content of the theorem is the
+exponent \(3/4\) in place of \(1\).
+
+The same inequality as \eqref{eq:mix}, with another factor in
+place of \(m^{3/4}\), is proved in \cite{ShmaloLines} under a
+different condition on the Fourier support. We state it after
+exchanging the two coordinates, so that the initial stripe there
+is a translate of the one in \eqref{eq:transport}. Every
+frequency with positive second component then has a first
+component at least as large in modulus, and in each band of
+second components the frequencies are divided into translated
+discrete lines and a remainder of controlled size. That condition
+allows lines which do not pass through the origin, and supports
+which need an unbounded number of lines through the origin. On
+the other hand it excludes the shear
+\((2,-1)\sin2\pi(x_1+2x_2)\), which crosses the stripe, and its
+factor is not bounded uniformly over the shears whose
+frequencies are multiples of \((1,1)\). Theorem~\ref{thm:mix}
+applies to all of these with \(m=1\). Neither theorem contains
+the other.
+
+The spatial bound is Theorem~\ref{thm:contacts}. Pass and
+Spektor \cite[Proposition~2.1 and Theorem~3.1]{PassSpektor}
+studied fourth moments under pairwise independence. Here the
+Fourier supports give additional geometric information. We first
+estimate the part of the fourth moment coming from products on
+different frequency lines. We then remove the large values of the
+individual shear derivatives. Their total variation is controlled
+by the variation of the field, and the remaining derivatives have
+a fourth moment to which the incidence estimate applies.
+Section~\ref{sec:spatial} treats the two parts separately.
+Section~\ref{sec:evolution} proves Theorem~\ref{thm:mix}.
+
+\section{Model}\label{sec:model}
+
+\leavevmode\phantomsection\label{nt:torus}Write \(\mathbb R\) for
+the real numbers and \(\mathbb Z\) for the integers. We identify
+the circle \(\mathbb T=\mathbb R/\mathbb Z\) and the flat torus
+\(\mathbb T^2=\mathbb R^2/\mathbb Z^2\) with their periodic
+coordinate spaces. Here \(\mathbb R^2\) is the Euclidean plane
+and \(\mathbb Z^2\) its integer lattice.
+\phantomsection\label{nt:measure}
+Integration uses normalized Lebesgue measure \(dx\) on the torus.
+For a measurable set \(E\), its measure is \(|E|\), and
+\(\mathbf1_E\) is its indicator. For a finite set the same bars
+denote cardinality.
+For points \(x,y\) of the torus write
+\phantomsection\label{nt:distance}\(d(x,y)\) for their flat
+distance and \(B_s(x)\) for the open ball of radius \(s\)
+about \(x\).
+\phantomsection\label{nt:lift}
+Whenever \(d(x,y)<1/2\), the difference \(x-y\) denotes the
+unique shortest lifted displacement.
+\phantomsection\label{nt:norm}
+We use Euclidean lengths and scalar products, and the Frobenius
+norm \(|A|_F=(\sum_{a,b}|A_{ab}|^2)^{1/2}\) for matrices.
+The notation \(\|\cdot\|_q\) denotes the corresponding norm
+in the Lebesgue space \(L^q\).
+\phantomsection\label{nt:Lq}We use \(L^1,L^2,L^4\) for the
+Lebesgue spaces of integrable, square-integrable and
+fourth-power integrable functions, respectively, and
+\(L^\infty\) for the essentially bounded functions.
+For a velocity field \phantomsection\label{nt:variation}\(u\)
+in the space \(BV\) of functions of bounded variation, let
+\(Du\) be its distributional derivative and \(|Du|_F\) its
+variation measure in the Frobenius norm. Put
+\[
+ V=|Du|_F(\mathbb T^2).
+\]
+For a smooth field with spatial gradient \(\nabla u\) we have
+\(V=\int|\nabla u|_F\,dx\).
+
+Our \phantomsection\label{nt:fourier}Fourier coefficient
+\(\widehat u(k)\) at frequency \(k\in\mathbb Z^2\) is defined
+using the imaginary unit \(\mathrm{i}\) by
+\[
+ \widehat u(k)=\int_{\mathbb T^2}
+        u(x)e^{-2\pi\mathrm{i} k\cdot x}\,dx,
+       \qquad k\in\mathbb Z^2 .
+\]
+\phantomsection\label{nt:m}
+The line condition with parameter \(m\ge1\) means that
+\(\{k\ne0:\widehat u(k)\ne0\}\) is contained in the union of
+at most \(m\) distinct unoriented real lines through zero.
+The spatial mean is
+\phantomsection\label{nt:mean}\(\bar u=\int u\,dx\).
+The factor \phantomsection\label{nt:linepower}\(m^{3/4}\)
+is the line-count weight in the contact estimate.
+
+The letter \phantomsection\label{nt:constants}\(C\) denotes a
+positive constant that may change
+from line to line. In the contact estimates it may depend on the
+fixed cutoff. The notation \(c_\eta\) allows dependence on a
+positive lower bound for the area of centers in
+Theorem~\ref{thm:mix}.
+A \phantomsection\label{nt:dyadic}dyadic number is \(2^j\) for
+an integer \(j\). We write
+\phantomsection\label{nt:positive}\(a_+=\max(a,0)\).
+
+\subsection{The weighted minima}
+
+Fix a smooth nonincreasing cutoff
+\phantomsection\label{nt:psi}\(\psi:[0,\infty)\to[0,1]\)
+equal to one on \([0,1]\) and zero on \([4,\infty)\).
+Its derivative is denoted by \(\psi'\).
+Let \phantomsection\label{nt:f}\(f:\mathbb T^2\to[0,1]\)
+be measurable. Take an integer
+\phantomsection\label{nt:p}\(p\ge1\) and distinct positive
+\phantomsection\label{nt:scales}dyadic radii \(s_j\le2^{-10}\),
+\(0\le j<p\). The squared radius \(s_j^2\) normalizes the
+quadratic cost. Fix
+\phantomsection\label{nt:Z}\(Z\ge4\), with \(Z^2\) the
+multiplier of the price sum, and
+\phantomsection\label{nt:theta}\(0<\theta\le1/2\).
+The penalty in the objective has weight \(1/\theta\).
+A \phantomsection\label{nt:b}price family \(b=(b_j)_{0\le j<p}\)
+consists of continuous nonnegative functions on \(\mathbb T^2\).
+We also write \phantomsection\label{nt:priceindex}\(b_i\)
+for the price at index \(i\).
+Define the \phantomsection\label{nt:v}truncated minimum \(v_j(x)\) by
+\begin{equation}\label{eq:minima}
+ v_j(x)=\min\left\{4,\ \min_{y\in\mathbb T^2}
+       \left(\frac{d(x,y)^2}{s_j^2}+b_j(y)\right)\right\},
+\end{equation}
+and the \phantomsection\label{nt:penalty}capped penalty \(P_b\) by
+\begin{equation}\label{eq:penalty}
+ P_b(y)=\min\left\{p,Z^2\sum_j b_j(y)\right\}.
+\end{equation}
+The \phantomsection\label{nt:H}one-color value \(H_\theta(f)\) is
+\begin{equation}\label{eq:H}
+ H_\theta(f)=\min_b\left\{
+     \int\sum_j\psi(v_j(x))\,dx
+      +\frac1\theta\int f(y)P_b(y)\,dy\right\}.
+\end{equation}
+The \phantomsection\label{nt:HH}two-color value
+\(\mathcal H_\theta(f)\) is
+\[
+ \mathcal H_\theta(f)=H_\theta(f)+H_\theta(1-f).
+\]
+
+The use of a common capped penalty, its one-sided variation and
+the transport of the minimizing prices follow the method of
+Leccese \cite[Sections~3 and 4.1]{Leccese}. The penalty
+\eqref{eq:penalty} is linear in the sum of the prices up to
+the cap. The multiplier in \eqref{eq:H} will allow the terminal
+fraction \(\theta\) to tend to zero.
+
+For a minimizing family choose a
+\phantomsection\label{nt:Y}minimizing point \(Y_j(x)\)
+in \eqref{eq:minima} when \(1<v_j(x)<4\). Write
+\phantomsection\label{nt:dirac}\(\delta_y\) for unit point mass
+at \(y\). Define the
+\phantomsection\label{nt:pi}contact measure \(\pi_j\) by
+\begin{equation}\label{eq:plan}
+ d\pi_j(x,y)=-\psi'(v_j(x))\,dx\,\delta_{Y_j(x)}(dy).
+\end{equation}
+The value assigned to \(Y_j\) outside the active range is immaterial.
+Lemma~\ref{lem:prices} justifies these definitions.
+
+For fixed measures \(\pi_j\) define the sum of absolute contacts
+\phantomsection\label{nt:contact}\(\mathcal C(u)\) by
+\begin{equation}\label{eq:contact}
+ \mathcal C(u)=\sum_j\int
+ \frac{|(x-y)\cdot(u(x)-u(y))|}{s_j^2}\,d\pi_j(x,y).
+\end{equation}
+
+\begin{theorem}\label{thm:contacts}
+Suppose \(u\in BV(\mathbb T^2;\mathbb R^2)\) is
+distributionally divergence free and satisfies the line condition
+with parameter \(m\). For every minimizing family in
+\eqref{eq:H},
+\begin{equation}\label{eq:main}
+ \mathcal C(u)\le
+ C\left[1+\frac pZ+
+        m^{3/4}\left(1+\frac p{Z^2}\right)\right]V .
+\end{equation}
+The bound holds with \(u\) on the left replaced by any translate
+of \(u\), or by its convolution with a probability measure, with
+the original measures \(\pi_j\) and the original \(V\).
+The constant is independent of the frequency lengths, the angles
+between the lines, the radii, \(f,\theta,p,Z\) and \(m\).
+\end{theorem}
+
+The factors \phantomsection\label{nt:pricefactors}\(p/Z\)
+and \(p/Z^2\) arise from the shear comparison and the first
+marginal bound, respectively. When \(Z\ge p\) and \(Z\ge4\),
+the right side of \eqref{eq:main} is at most \(Cm^{3/4}V\).
+
+\subsection{Existence and the marginals}
+
+Write \phantomsection\label{nt:proj}\(\operatorname{pr}_1(x,y)=x\)
+and \(\operatorname{pr}_2(x,y)=y\) for the coordinate projections
+on \(\mathbb T^2\times\mathbb T^2\). Write
+\phantomsection\label{nt:push}\(T_\#\mu\) for the image of a
+measure \(\mu\) under a map \(T\).
+
+\begin{lemma}\label{lem:prices}
+The minimum in \eqref{eq:H} is attained. There is a minimizing
+family with \(0\le b_j\le4\) and Lipschitz constants at most
+\(4/s_j\). For every minimizing family the active minimizing
+points are unique for almost every first point, and
+\begin{align}
+ (\operatorname{pr}_2)_\#\pi_j
+ &\le \frac{Z^2}{\theta}\,
+   f\mathbf1_{\{Z^2\sum_i b_i<p\}}\,dy ,
+       \label{eq:second}\\
+ \sum_j(\operatorname{pr}_1)_\#\pi_j
+ &\le C(1+p/Z^2)\,dx .                    \label{eq:first}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For any family replace \(b_j\) by the function
+\phantomsection\label{nt:canonical}\(\widehat b_j\) given by
+\[
+ \widehat b_j(y)=
+ \max_x\left(v_j(x)-d(x,y)^2/s_j^2\right)_+ .
+\]
+This function is bounded by \(b_j\) and by four.
+The inequality
+\(v_j(x)\le d(x,y)^2/s_j^2+\widehat b_j(y)\) shows that
+the replacement preserves \(v_j\). It weakly decreases the
+penalty. The truncated quadratic
+\(\min(4,d(x,y)^2/s_j^2)\) is \(4/s_j\)-Lipschitz in either
+variable. The same bound holds for \(\widehat b_j\) and for
+\(v_j\). Uniform compactness of the replaced families and
+continuity of the objective under uniform convergence give
+attainment.
+
+At a differentiability point of \(v_j\) with \(1<v_j(x)<4\),
+any minimizing \(y\) satisfies \(d(x,y)<2s_j<1/2\).
+The touching quadratic has the same gradient as \(v_j\), so
+\[
+ \nabla v_j(x)=2(x-y)/s_j^2 .
+\]
+This determines \(y\). Differentiability almost everywhere gives
+uniqueness almost everywhere on the active set. The gradient
+formula gives a measurable version of \(Y_j\) there. The
+coefficient in \eqref{eq:plan} vanishes outside that set.
+
+For a \phantomsection\label{nt:perturb}nonnegative continuous
+test function \(h\), increase \(b_j\) by \(\tau h\), where
+\(\tau>0\) is the variation parameter. At an active point of uniqueness
+the right derivative of \(v_j\) is \(h(Y_j(x))\).
+Indeed, testing the original and perturbed minimizers in the
+other minimum bounds the difference quotient between the two
+corresponding values of \(h\). Every limit of the perturbed
+minimizers is the original minimizer by compactness.
+At the remaining points the derivative of the composed cutoff is
+zero almost everywhere, since the cutoff is flat there.
+The difference quotients are bounded by
+\(\|\psi'\|_\infty\|h\|_\infty\).
+
+The right derivative of \(P_b\) in this variation is
+\(Z^2h\mathbf1_{\{Z^2\sum_i b_i<p\}}\), including the zero
+derivative at equality. Optimality and dominated convergence
+therefore give
+\[
+ \int h(y)\,d\pi_j(x,y)
+ \le \frac{Z^2}{\theta}\int
+       hf\mathbf1_{\{Z^2\sum_i b_i<p\}}\,dy .
+\]
+This proves \eqref{eq:second}, the one-sided comparison of
+\cite[(4.2)]{Leccese} for the present penalty.
+
+All second marginals are consequently carried by the same
+\phantomsection\label{nt:P}compact set \(P\) given by
+\[
+ P=\left\{y:Z^2\sum_i b_i(y)\le p\right\}.
+\]
+If \(P\) is empty the conclusion follows. Otherwise, for each
+\(x\) choose a \phantomsection\label{nt:nearest}nearest point
+\(a_x\in P\) and denote the distance to \(P\) by \(\delta_x\), so
+\[
+ \delta_x=d(x,P)=d(x,a_x).
+\]
+One can use a Borel choice throughout. For example, cover the
+torus by a finite family of closed squares, subdivide each square
+successively into four closed squares, and at every stage retain
+the first subsquare meeting the compact set of nearest points.
+The tests for meeting that set are Borel, since on each fixed
+compact piece of \(P\) the distance is continuous. The nested
+squares determine the desired point.
+
+For almost every \(x\), every index carrying positive contact
+density has \(Y_j(x)\in P\). At such an index
+\[
+ \delta_x\le 2s_j,\qquad
+ 1<v_j(x)\le\delta_x^2/s_j^2+b_j(a_x).
+\]
+There are at most three dyadic radii with
+\(s_j/2<\delta_x\le2s_j\). For the other active indices,
+\(b_j(a_x)>3/4\). Since
+\(\sum_j b_j(a_x)\le p/Z^2\), their number is at most
+\(4p/(3Z^2)\). Multiplying the resulting count by
+\(\|\psi'\|_\infty\) proves \eqref{eq:first}.
+\end{proof}
+
+Both endpoint marginals in \eqref{eq:plan} are absolutely
+continuous. Thus \(\mathcal C(u)\) is independent of the choice
+of a Borel representative of \(u\).
+
+\section{Products on different frequency lines}\label{sec:incidence}
+
+For independent signs the fourth moment of a sum is controlled
+by the square of its second moment. Pairwise independence alone
+allows a larger fourth moment. Pass and Spektor
+\cite[Proposition~2.1 and Theorem~3.1]{PassSpektor}
+showed that for even \(n\) the sharp supremum of the ratio
+of the fourth norm of a Rademacher sum to the Euclidean norm
+of its coefficients is \(n^{1/4}\). The supremum ranges over
+all pairwise independent joint laws of the \(n\) signs and
+all nonzero coefficient vectors. Our variables are functions
+of circle coordinates. We use pairwise independence for the
+diagonal terms and the geometry of the Fourier supports for
+the other terms.
+
+For a nonzero vector \(a\) on one of the given frequency lines
+let \phantomsection\label{nt:L}\(L(a)\) denote its line.
+Let \phantomsection\label{nt:c}\(c=(c_a)\) be a finitely
+supported scalar array on the nonzero lattice points of these
+lines. For two such points \(a,b\), their coefficients are
+\(c_a,c_b\). Define the restricted convolution
+\phantomsection\label{nt:R}\(R(z)\) at the output \(z\) by
+\begin{equation}\label{eq:R}
+ R(z)=\sum_{\substack{a+b=z\\L(a)\ne L(b)}}c_ac_b,
+       \qquad z\in\mathbb Z^2 .
+\end{equation}
+The sum is over ordered pairs.
+\phantomsection\label{nt:ell}
+The norm \(\|\cdot\|_{\ell^2}\) uses counting measure.
+
+\begin{lemma}\label{lem:incidence}
+For the array in \eqref{eq:R},
+\begin{equation}\label{eq:incidence}
+ \|R\|_{\ell^2}\le Cm^{3/4}\sum_a|c_a|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Konyagin and Rudnev
+\cite[Theorem~6 and Lemma~13]{KonyaginRudnev} use weighted
+incidences and translated lines to count representations. Their weighted
+inequality gives the intermediate incidence bound below
+with maximum multiplicity at most \(m\) and total weight
+at most \(mM\). We give the argument in full, then delete
+pairs in order of coefficient size before summing over
+dyadic bins.
+
+We first recall the planar incidence estimate of Szemer\'edi and
+Trotter, with the crossing argument of Sz\'ekely
+\cite[Theorem~2]{Szekely}. For
+\phantomsection\label{nt:ST}\(n\) points and \(\ell\)
+distinct lines the number of incidences is at most
+\begin{equation}\label{eq:ST}
+ C\bigl(n^{2/3}\ell^{2/3}+n+\ell\bigr).
+\end{equation}
+Indeed, join consecutive points on each line. The resulting
+simple graph has \phantomsection\label{nt:edges}\(e\) edges,
+and the incidence count is
+at most \(e+\ell\). There are at most \(\ell^2\) pairs of
+edges crossing in their interiors, since two distinct lines
+intersect at most once. Keeping every vertex independently with
+probability \phantomsection\label{nt:retain}\(q\), the expected
+numbers of retained vertices, edges and crossing pairs are at most
+\(qn,q^2e,q^4\ell^2\), respectively, with equality for the first
+two. The probabilities of retaining the two endpoints of an edge
+and the four endpoints of a crossing pair are \(q^2\) and \(q^4\).
+Deleting one
+edge from each crossing pair leaves a planar graph.
+The planar bound of three times the number of vertices gives
+\[
+ q^2e\le3qn+q^4\ell^2 .
+\]
+If \(e\ge6n>0\) take \(q=6n/e\), obtaining
+\(e^3\le72n^2\ell^2\). The remaining cases give
+\eqref{eq:ST} directly.
+
+It suffices to prove \eqref{eq:incidence} for \(c_a\ge0\).
+Let
+\phantomsection\label{nt:A}
+\(A\) be a set of \(M\) possible first summands, and let
+\phantomsection\label{nt:nA}
+\(n_A(z)\) count the representations \(z=a+b\) with \(a\in A\)
+and \(b\) in the support of \(c\) on another line.
+
+For each \(a\in A\) and each original line
+\phantomsection\label{nt:translate}\(L\ne L(a)\), take the
+translate \(a+L\). The total multiplicity is at most \(mM\).
+A fixed translate occurs at most \(m\) times.
+In fact its direction specifies \(L\), and it meets each
+original line different from \(L\) in at most one possible
+first summand. The translate cannot equal \(L\), because
+\(a\notin L\).
+
+Let \phantomsection\label{nt:layers}\(\ell_h\) be the number
+of distinct translates of
+multiplicity at least \(h\). The factor \(M^{2/3}\) below comes
+from summing the incidence estimate over these layers.
+Then \(\ell_h=0\) for \(h>m\) and
+\[
+ \sum_h\ell_h\le mM,\qquad
+ \sum_h\ell_h^{2/3}
+ \le m^{1/3}(mM)^{2/3}=mM^{2/3}.
+\]
+For any finite set \phantomsection\label{nt:outputs}\(X_0\)
+of outputs, \(n_A\) is bounded by
+the incidence count with multiplicities. Applying
+\eqref{eq:ST} to each layer gives
+\[
+ \sum_{z\in X_0}n_A(z)
+ \le C\bigl(mM^{2/3}|X_0|^{2/3}+m|X_0|+mM\bigr).
+\]
+Choose an integer
+\phantomsection\label{nt:K}
+\(K\le Cm\) large enough to absorb the middle term.
+For a \phantomsection\label{nt:taillevel}level \(t>0\), apply
+the last estimate to the set where \(n_A>K+t\).
+If the set is nonempty, either the first or the last term on
+the right pays at least half of \(t\) times its cardinality.
+Cubing the contribution of the first term gives the factor
+\(m^3M^2\), with \(m^3\) the cube of the line bound and
+\(M^2\) the square of the summand count. Thus
+\begin{equation}\label{eq:tail}
+ |\{z:(n_A(z)-K)_+>t\}|
+ \le C\left(\frac{m^3M^2}{t^3}+\frac{mM}{t}\right).
+\end{equation}
+
+We may restrict to pairs with \(c_a\ge c_b>0\) at the price
+of a factor two. At each output remove up to \(K\) such pairs,
+choosing those with largest \(c_a\), and removing all the pairs
+when there are fewer than \(K\). For the nonnegative coefficients
+the squared weights are
+\phantomsection\label{nt:squares}\(c_a^2\) and \(c_b^2\).
+By Cauchy--Schwarz the squared \(\ell^2\) norm of the removed sum
+is at most
+\[
+ K\sum_{a,b} c_a^2c_b^2
+   =K\left(\sum_a c_a^2\right)^2.
+\]
+
+For \phantomsection\label{nt:bins}dyadic \(\alpha\ge\beta>0\),
+group the remaining pairs according to
+\[
+ \alpha\le c_a<2\alpha,\qquad
+ \beta\le c_b<2\beta.
+\]
+Now take \phantomsection\label{nt:counts}\(A=\{a:c_a\ge\alpha\}\),
+\(M=|A|\) and \(N=|\{b:c_b\ge\beta\}|\).
+Let \phantomsection\label{nt:rab}\(r_{\alpha,\beta}(z)\)
+count the surviving pairs in these bins with sum \(z\).
+It satisfies
+\[
+ \sum_z r_{\alpha,\beta}(z)\le MN,\qquad
+ r_{\alpha,\beta}(z)\le M,\qquad
+ r_{\alpha,\beta}(z)\le(n_A(z)-K)_+ .
+\]
+For the last inequality, whenever a pair in these bins survives,
+all \(K\) removed pairs have first coefficient at least
+\(\alpha\). Each of them was counted in \(n_A(z)\).
+The deletion must therefore be made before the binning.
+
+For any \phantomsection\label{nt:threshold}threshold \(T>0\),
+integrate the distribution function, using the first bound
+below \(T\) and \eqref{eq:tail} between \(T\) and \(M\).
+Multiplication by the level \(t\) changes the cubic denominator
+to \(t^2\), giving
+\begin{align*}
+ \sum_z r_{\alpha,\beta}(z)^2
+ &\le 2TMN+
+ C\int_T^{\max(T,M)}
+       \left(\frac{m^3M^2}{t^2}+mM\right)\,dt\\
+ &\le C\left(TMN+\frac{m^3M^2}{T}+mM^2\right).
+\end{align*}
+Set \phantomsection\label{nt:chosenT}\(T=m^{3/2}\beta/\alpha\).
+\phantomsection\label{nt:U}Define the threshold weights
+\(U_\alpha=\alpha\sqrt M\) and \(U_\beta=\beta\sqrt N\).
+\phantomsection\label{nt:alphasquare}Here \(\alpha^2\) is the
+square of the lower endpoint of the first coefficient bin.
+\phantomsection\label{nt:Usquare}The square of the first
+threshold weight is \(U_\alpha^2=\alpha^2M\).
+Multiplication of the square root of the preceding bound by
+\(4\alpha\beta\) bounds the weighted contribution of these bins
+in \(\ell^2\) by
+\[
+ Cm^{3/4}\sqrt{\beta/\alpha}\,
+       (U_\alpha U_\beta+U_\alpha^2).
+\]
+For the last term of the second-moment bound we used
+\(m^{1/2}(\beta/\alpha)\le
+ m^{3/4}\sqrt{\beta/\alpha}\).
+
+The geometric series over the lower dyadic endpoints gives
+\[
+ \sum_\alpha U_\alpha^2
+  =\sum_a\sum_{\alpha\le c_a}\alpha^2
+  \le C\sum_a c_a^2 .
+\]
+For each fixed ratio
+\phantomsection\label{nt:ratio}\(\beta/\alpha=2^{-k}\),
+\(k\ge0\), Cauchy--Schwarz bounds
+\(\sum_\alpha U_\alpha U_{2^{-k}\alpha}\) by the same sum
+of squares. Summing \(2^{-k/2}\) and adding the removed
+contribution proves \eqref{eq:incidence}.
+\end{proof}
+
+\begin{lemma}\label{lem:products}
+Let \phantomsection\label{nt:Fi}\(F_i\) be mean-zero scalar
+functions in \(L^2(\mathbb T^2)\) whose Fourier supports lie on
+distinct lines through zero. For at most \(m\) such functions,
+\begin{equation}\label{eq:product}
+ \left\|\sum_{i\ne j}F_iF_j\right\|_2
+ \le Cm^{3/4}\sum_i\|F_i\|_2^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For trigonometric polynomials take \(c_a\) to be the Fourier
+coefficient at \(a\) of the function on its line. The Fourier
+coefficients of the sum on the left are exactly
+\eqref{eq:R}. Parseval's identity and
+Lemma~\ref{lem:incidence} prove \eqref{eq:product}.
+Approximate each \(F_i\) in \(L^2\) by its finite Fourier
+sums on the same line. The products converge in \(L^1\) by
+Cauchy--Schwarz. A subsequence converges almost everywhere,
+and Fatou's lemma gives the asserted \(L^2\) bound.
+\end{proof}
+
+\section{Splitting the velocity}\label{sec:split}
+
+\begin{proposition}\label{prop:split}
+Under the assumptions of Theorem~\ref{thm:contacts} there is
+a \phantomsection\label{nt:split}decomposition with shear
+components \(v_i\) and remainder \(w\),
+\begin{equation}\label{eq:split}
+ u=\bar u+w+\sum_i v_i
+\end{equation}
+into mean-zero \(BV\) shears \(v_i\) on the given lines and a
+mean-zero Lipschitz divergence-free field \(w\), with
+\begin{align}
+ \sum_i|Dv_i|_F(\mathbb T^2)&\le CV,
+                  &\|\nabla w\|_1&\le CV,        \label{eq:small}\\
+ \|\nabla w\|_\infty&\le Cm^2V,
+                  &\|\nabla w\|_4&\le Cm^{9/8}V. \label{eq:large}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+If \(V=0\) the assertion follows by taking all the nonconstant
+parts zero. We normalize \(V=1\), first considering a smooth
+field. The proof also works when its variation is at most one.
+
+On each occupied line choose a primitive integer vector
+\phantomsection\label{nt:q}\(q_i\), writing \(q_j\) for the
+vector on a second line.
+Put \phantomsection\label{nt:e}\(n_i=q_i/|q_i|\) and choose
+a unit vector \(e_i\) perpendicular to \(n_i\).
+Write \phantomsection\label{nt:Ai}\(A_i=e_i\otimes n_i\)
+for their outer product, so \(|A_i|_F=1\).
+Each Fourier coefficient of a divergence-free field is
+orthogonal to its frequency. Thus there are
+\phantomsection\label{nt:gi}circle profiles \(g_i\) with
+scaled derivatives \(h_i=|q_i|g_i'\), where
+\phantomsection\label{nt:gprime}\(g_i'\) denotes the circle
+derivative, such that
+\begin{equation}\label{eq:ridges}
+ u-\bar u=\sum_i e_i g_i(q_i\cdot x),\qquad
+ \nabla u=\sum_i A_i h_i(q_i\cdot x),\qquad
+ h_i=|q_i|g_i',
+\end{equation}
+where \(g_i\) and \(h_i\) have mean zero on \(\mathbb T\).
+The circle argument is taken modulo one.
+
+To see the norm bound on each \(h_i\), average the gradient
+along the closed orbit in the integer direction perpendicular
+to \(q_i\). Integration of each Fourier character retains
+exactly the frequencies on the line of \(q_i\). The resulting
+matrix field is \(A_i h_i(q_i\cdot x)\). Since this average is
+an \(L^1\) contraction,
+\[
+ \int_{\mathbb T}|h_i|\le1 .
+\]
+The coordinates \(q_i\cdot x\) and \(q_j\cdot x\) are independent
+uniform circle variables for \(i\ne j\). Indeed, a character
+with integer indices \(a,b\) has mean zero after pullback unless
+\(aq_i+bq_j=0\), which forces \(a=b=0\). The same argument
+with a single index gives uniformity of each coordinate.
+
+Put \phantomsection\label{nt:Hi}\(H_i(x)=|h_i(q_i\cdot x)|\),
+\phantomsection\label{nt:Ei}\(E_i=\{H_i>4m\}\), and
+\phantomsection\label{nt:tails}\(T_0=\sum_i\int_{E_i}H_i\).
+Write \phantomsection\label{nt:otherH}\(H_j\) for the
+corresponding magnitude on another line. On the disjoint
+regions where only \(E_i\) occurs, the triangle inequality gives
+\[
+ H_i\le|\nabla u|_F+\sum_{j\ne i}H_j .
+\]
+On the part of \(E_i\) where some other \(E_j\) occurs,
+bound the integral of \(H_i\) by
+\(\sum_{j\ne i}\int_{E_j}H_i\). Hence pairwise independence
+implies
+\begin{align*}
+ T_0
+ &\le1+\sum_{i\ne j}\int_{E_i}H_j
+          +\sum_{i\ne j}\int_{E_j}H_i\\
+ &\le1+2m\sum_i|E_i|
+ \le1+T_0/2.
+\end{align*}
+In particular \(T_0\le2\).
+
+Let \phantomsection\label{nt:tailsplit}\(\tau_i\) be
+\(h_i\mathbf1_{\{|h_i|>4m\}}\) minus its circle average,
+and let \(\gamma_i=h_i-\tau_i\).
+The mean-zero periodic primitive of \(\tau_i/|q_i|\),
+multiplied by \(e_i\) and evaluated at \(q_i\cdot x\), defines
+\(v_i\). Thus
+\[
+ \sum_i|Dv_i|_F(\mathbb T^2)
+ =\sum_i\|\tau_i\|_1\le2T_0\le4.
+\]
+The remainder \(w\) in \eqref{eq:split} satisfies
+\[
+ \nabla w=\sum_i A_i\gamma_i(q_i\cdot x),\qquad
+ \|\nabla w\|_1\le5,\qquad
+ |\gamma_i|\le4m+1\le5m .
+\]
+The last estimate follows from the bound one on the integral
+of \(|h_i|\). Summing over at most \(m\) profiles gives the
+\phantomsection\label{nt:inftybound}quadratic factor \(m^2\)
+in \(\|\nabla w\|_\infty\le5m^2\).
+
+For the rest of the proof we evaluate the functions \(\gamma_i\)
+at their circle coordinates.
+Set \phantomsection\label{nt:X}\(X=\|\nabla w\|_2\), so that
+\(X^2\) is the gradient energy and \(X^4\) its square.
+Orthogonality and pairwise independence yield
+\[
+ X^2=\sum_i\|\gamma_i\|_2^2,
+ \qquad
+ \left\|\sum_i\gamma_i^2\right\|_2^2
+ \le X^4+25m^2X^2.
+\]
+Indeed, the mixed terms in the square of the sum factor, while
+the \phantomsection\label{nt:profilemoments}second and fourth
+powers \(\gamma_i^2,\gamma_i^4\) satisfy
+\(\int\gamma_i^4\le25m^2\int\gamma_i^2\).
+
+Expand \(|\nabla w|_F^2\). The diagonal part is the sum of
+the \(\gamma_i^2\). For each matrix entry the off-diagonal
+part has the form in Lemma~\ref{lem:products} with
+\(F_i=(A_i)_{ab}\gamma_i\).
+Adding the estimates over the entries gives
+\[
+ \|\nabla w\|_4^2\le
+ C\bigl(m^{3/4}X^2+mX\bigr).
+\]
+H\"older's inequality bounds the cube \phantomsection\label{nt:Xcube}\(X^3\) as follows.
+\[
+ X^3\le\|\nabla w\|_1\|\nabla w\|_4^2
+ \le C\bigl(m^{3/4}X^2+mX\bigr).
+\]
+If \(X>0\), division by \(X\) and the quadratic formula show
+that \(X\le C(m^{3/4}+\sqrt m)\le Cm^{3/4}\).
+The conclusion is immediate for \(X=0\). Substitution gives
+\phantomsection\label{nt:fourthbound}\(\|\nabla w\|_4^2\le
+Cm^{9/4}\), hence \(\|\nabla w\|_4\le Cm^{9/8}\).
+
+For a general field with \(V=1\), convolve in space with
+nonnegative smooth approximate identities. The convolutions
+have variation at most one and satisfy the same Fourier
+restriction and divergence constraint. Apply the construction
+to these fields, using the same choices of \(q_i,e_i\).
+The mean-zero one-dimensional profiles of the \(v_i\) have
+uniformly bounded variation and \(L^1\) norm. Compactness in
+\(BV(\mathbb T)\) gives simultaneous \(L^1\) convergence along
+a subsequence, since there are only finitely many lines.
+Lower semicontinuity gives the summed variation bound for the
+limits.
+
+The remainders converge in \(L^1\) by \eqref{eq:split}.
+Their gradients are bounded in \(L^\infty\), so a weak star
+limit identifies the distributional gradient of the limiting
+remainder. The bounds in \(L^1,L^4,L^\infty\) pass by lower
+semicontinuity. The limiting field has a Lipschitz representative,
+as is also seen by mollifying it and using the uniform gradient
+bound. Mean zero and the divergence identities pass to the
+limits. Rescaling proves \eqref{eq:small}--\eqref{eq:large}.
+\end{proof}
+
+\section{Oscillation and absolute contacts}\label{sec:spatial}
+
+\subsection{An oscillation inequality}
+
+For a Lipschitz field \(w\) define the
+\phantomsection\label{nt:O}oscillation \(O_w(x)\) and the
+gradient magnitude \(G(x)\) by
+\[
+ O_w(x)=\sup_{y\ne x}\frac{|w(x)-w(y)|}{d(x,y)},\qquad
+ G(x)=|\nabla w(x)|_F .
+\]
+
+\begin{lemma}\label{lem:osc}
+For a Lipschitz field on \(\mathbb T^2\),
+\begin{equation}\label{eq:osc}
+ \int O_w(x)\,dx\le C\|G\|_1^{1/3}\|G\|_4^{2/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use periodic extensions to the plane. Lift \(x,y\) at distance
+\phantomsection\label{nt:rho}\(\rho=d(x,y)>0\). For \(a=x\)
+or \(a=y\), compare \(w(a)\) with the average of \(w\) on the
+Euclidean ball \(B_\rho(x)\).
+Enlarging the ball of integration to
+\phantomsection\label{nt:doubleball}\(B_{2\rho}(a)\)
+gives the following bound for the absolute difference.
+\begin{equation}\label{eq:radial}
+ C\int_{B_{2\rho}(a)}\frac{G(z)}{|z-a|}\,dz .
+\end{equation}
+In fact we can enlarge the region of endpoints to
+\(B_{2\rho}(a)\) after taking absolute values. Along almost every
+ray from \(a\), Lipschitz continuity and differentiability almost
+everywhere give the integral of the directional derivative as
+the increment of \(w\). Integrate the bound for that increment
+in polar coordinates and interchange the two radial integrations.
+The factor \(\int_0^{2\rho}t\,dt=2\rho^2\) cancels the
+normalizing area up to a constant, giving \eqref{eq:radial}.
+
+Let \phantomsection\label{nt:maximal}\(\mathcal M\) be the
+centered maximal operator taking the
+supremum of averages of the absolute value over Euclidean balls
+of radii at most three in the periodic extension.
+Write \phantomsection\label{nt:AD}\(A=\mathcal M G\) and
+\(D=(\mathcal M(G^4))^{1/4}\), where \(G^4\) is the fourth
+power of the gradient magnitude.
+The balls in \eqref{eq:radial} lie in
+\phantomsection\label{nt:tripleball}\(B_{3\rho}(x)\), and
+\(3\rho\le3\) since the diameter of the torus is \(\sqrt2/2\).
+
+Split the integral in \eqref{eq:radial} at distance
+\phantomsection\label{nt:lambda}\(\lambda\rho\) from \(a\),
+where \(0<\lambda\le1\).
+H\"older's inequality bounds the inner part by
+\[
+ C(\lambda\rho)^{1/2}
+       \left(\int_{B_{3\rho}(x)}G^4\right)^{1/4}.
+\]
+Here the fourth-thirds power of the kernel has integral
+\(C(\lambda\rho)^{2/3}\) on the inner disk. The outer part is
+at most
+\[
+ (\lambda\rho)^{-1}\int_{B_{3\rho}(x)}G.
+\]
+Use these estimates at both endpoints, divide by \(\rho\)
+and take the supremum over \(y\). We obtain
+\[
+ O_w(x)\le C(\lambda^{1/2}D(x)+\lambda^{-1}A(x)).
+\]
+For \(A>0\), we have \(A\le D\), so we may choose
+\(\lambda=(A/D)^{2/3}\). Both terms then equal the product of
+\phantomsection\label{nt:third}\(A^{1/3}\) and
+\phantomsection\label{nt:twothirds}\(D^{2/3}\). Hence
+\[
+ O_w\le CA^{1/3}D^{2/3}.
+\]
+When \(A=0\), all the corresponding integrals of \(G\)
+vanish and the conclusion holds directly.
+
+For completeness, for an integrable periodic function
+\phantomsection\label{nt:weakmax}\(h\) and a level \(t>0\)
+the maximal operator satisfies
+\[
+ |\{\mathcal M h>t\}|\le C\|h\|_1/t,\qquad t>0.
+\]
+On a compact subset of the level set in a fundamental square,
+take a finite cover by witnessing balls. Select disjoint balls
+successively in order of decreasing radius, discarding balls
+meeting a selected one. The tripled selected balls cover the
+original family. The selected balls lie in a fixed enlarged
+square, so the sum of the integrals of \(|h|\) on them is
+bounded by \(C\|h\|_1\) by periodicity. The asserted bound
+follows by inner regularity.
+
+Integrating the distribution bound together with the bound one
+for the measure of a set on the torus gives, for an exponent
+\phantomsection\label{nt:maxpower}\(0<a<1\) and a constant
+\(C_a\) depending on \(a\),
+\[
+ \int(\mathcal M h)^a\le C_a\|h\|_1^a .
+\]
+Indeed, integrate \(at^{a-1}\min(1,C\|h\|_1/t)\) over \(t>0\),
+splitting at \(C\|h\|_1\). Taking \(a=2/3\) for \(G\)
+and \(a=1/3\) for \(G^4\), we find
+\[
+ \|A^{1/3}\|_2\le C\|G\|_1^{1/3},\qquad
+ \|D^{2/3}\|_2\le C\|G\|_4^{2/3}.
+\]
+Cauchy--Schwarz proves \eqref{eq:osc}.
+\end{proof}
+
+\subsection{The comparison for a shear}
+
+The next argument uses the same nearest point at every radius,
+as in Leccese \cite[Lemma~4.4]{Leccese}. For a shear only the
+transverse derivative enters. We can integrate this derivative
+along a straight segment.
+
+\begin{lemma}\label{lem:shear}
+Let \(v\) be a \(BV\) shear on one frequency line, with
+the measures \(\pi_j\) of \eqref{eq:plan}. Then
+\begin{equation}\label{eq:shear}
+ \mathcal C(v)\le C(1+p/Z)|Dv|_F(\mathbb T^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume \(P\ne\varnothing\). First consider a smooth shear
+\phantomsection\label{nt:shear}
+\(v(x)=e h(n\cdot x)\), with perpendicular unit vectors \(e,n\)
+and a profile \(h\) of the appropriate period. For example, if
+\(n=q/|q|\) for a primitive integer vector \(q\), the profile
+has period \(1/|q|\).
+Put \phantomsection\label{nt:shearG}\(G_v(x)=|\nabla v(x)|_F
+=|h'(n\cdot x)|\).
+
+Fix a contact at radius \(s_j\) with \(y=Y_j(x)\in P\).
+Define the \phantomsection\label{nt:Hd}absolute tangential
+displacement \(H\) and signed normal displacement \(d_n\) by
+\[
+ H=|(x-y)\cdot e|,\qquad d_n=(y-x)\cdot n.
+\]
+For \phantomsection\label{nt:segment}\(t\) between zero and
+\(d_n\), in either order, let \(z=x+tn\). Along this segment
+\(d(z,y)\le d(x,y)<2s_j\). Thus
+\phantomsection\label{nt:segmentnearest}\(\delta_z=d(z,P)\le2s_j\).
+Test the minimum at \(x\) against the nearest point \(a_z\in P\).
+Using \(b_j(y)\ge0\), the short lift and the triangle inequality,
+we obtain the following comparison of the squared displacements
+\phantomsection\label{nt:displacements}\(H^2,t^2,d_n^2\).
+\[
+ H^2+t^2\le H^2+d_n^2
+ \le d(x,a_z)^2+s_j^2 b_j(a_z)
+ \le (|t|+\delta_z)^2+s_j^2 b_j(a_z).
+\]
+Subtracting \(t^2\) and using \(|t|,\delta_z\le2s_j\) gives
+\(H^2\le6s_j\delta_z+s_j^2b_j(a_z)\). Consequently
+\begin{equation}\label{eq:nearest}
+ \frac{H}{s_j}
+ \le C\sqrt{\delta_z/s_j}+\sqrt{b_j(a_z)} .
+\end{equation}
+
+Write \phantomsection\label{nt:segmentdistance}\(\delta_{x+tn}\)
+for the distance from \(x+tn\) to \(P\). The shear increment
+is parallel to \(e\). Its length is at most the integral of
+\(G_v(x+tn)\) along the transverse interval.
+Insert \eqref{eq:nearest} before enlarging
+the interval to \([-2s_j,2s_j]\). The resulting bound for the
+integrand of \eqref{eq:contact} is
+\[
+ \frac1{s_j}\int_{-2s_j}^{2s_j}
+ G_v(x+tn)\mathbf1_{\{\delta_{x+tn}\le2s_j\}}
+ \left(C\sqrt{\frac{\delta_{x+tn}}{s_j}}
+          +\sqrt{b_j(a_{x+tn})}\right)\,dt .
+\]
+The first density of \(\pi_j\) is at most
+\(\|\psi'\|_\infty\). Change variables \(z=x+tn\) at fixed
+\(t\) and then integrate in \(t\). The contribution at this
+radius is at most
+\[
+ C\int G_v(z)\mathbf1_{\{\delta_z\le2s_j\}}
+     \left(\sqrt{\delta_z/s_j}+\sqrt{b_j(a_z)}\right)\,dz .
+\]
+For fixed \(z\), distinctness of the dyadic radii gives
+\[
+ \sum_{s_j\ge\delta_z/2}\sqrt{\delta_z/s_j}\le C .
+\]
+When \(\delta_z=0\) every summand is zero. For the other term,
+the common choice of \(a_z\) gives
+\[
+ \sum_j\sqrt{b_j(a_z)}
+ \le\left(p\sum_j b_j(a_z)\right)^{1/2}\le p/Z .
+\]
+The sum over \(j\) proves \eqref{eq:shear} for a smooth
+profile.
+
+For a \(BV\) shear, smooth periodic convolution preserves the
+direction and does not increase the variation. Along a
+subsequence the convolutions converge almost everywhere to
+the shear. Both marginals of each \(\pi_j\) are absolutely
+continuous by Lemma~\ref{lem:prices}, so convergence holds at
+both endpoints for almost every pair. Fatou's lemma proves
+\eqref{eq:shear}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:contacts}}
+
+\begin{proof}
+Use Proposition~\ref{prop:split}. Constants make no contribution
+to \(\mathcal C\). The triangle inequality and
+Lemma~\ref{lem:shear} give
+\[
+ \sum_i\mathcal C(v_i)
+ \le C(1+p/Z)\sum_i|Dv_i|_F(\mathbb T^2)
+ \le C(1+p/Z)V.
+\]
+For the Lipschitz remainder, the integrand of
+\eqref{eq:contact} is at most
+\[
+ \frac{d(x,y)^2}{s_j^2}O_w(x)\le4O_w(x).
+\]
+Consequently \eqref{eq:first}, Lemma~\ref{lem:osc} and
+\eqref{eq:small}--\eqref{eq:large} yield
+\begin{align*}
+ \mathcal C(w)
+ &\le C(1+p/Z^2)\int O_w\\
+ &\le C(1+p/Z^2)\|\nabla w\|_1^{1/3}
+                           \|\nabla w\|_4^{2/3}\\
+ &\le C(1+p/Z^2)m^{3/4}V.
+\end{align*}
+Adding the two estimates proves \eqref{eq:main}.
+
+For a translate \(u(\,\cdot-a)\) the Fourier lines,
+divergence constraint and variation stay the same. Apply the
+estimate with the original contact measures. For a probability
+measure \phantomsection\label{nt:convolution}\(\nu\) on the
+torus define the convolution \(u*\nu\) by
+\[
+ (u*\nu)(x)=\int u(x-a)\,d\nu(a).
+\]
+The triangle inequality and Fubini give
+\(\mathcal C(u*\nu)\le\int\mathcal C(u(\,\cdot-a))\,d\nu(a)\).
+The endpoint densities are bounded for the fixed parameters,
+which justifies the integrations for \(u\in L^1\).
+\end{proof}
+
+\section{Transport and terminal sampling}\label{sec:evolution}
+
+We prove Theorem~\ref{thm:mix}. Throughout this section the
+two colors are a density and its complement. Weak continuity
+means continuity of their integrals against continuous spatial
+test functions.
+
+\subsection{Change of the minimum}
+
+For a \phantomsection\label{nt:dual}signed measure \(\sigma\)
+of total mass zero define the dual Lipschitz norm
+\(\|\sigma\|_{\operatorname{Lip}^*}\) by
+\[
+ \|\sigma\|_{\operatorname{Lip}^*}
+ =\sup_{\operatorname{Lip}(\phi)\le1}
+        \left|\int\phi\,d\sigma\right|,
+\]
+where \phantomsection\label{nt:lip}\(\operatorname{Lip}(\phi)\)
+is the least Lipschitz constant of a test function \(\phi\).
+We identify a density with its measure.
+For two densities \phantomsection\label{nt:densities}\(g,\widetilde g\)
+of equal mass, use a minimizer with the bounds of
+Lemma~\ref{lem:prices} for each density in the other minimum.
+The Lipschitz bound for each price contributes a factor
+\phantomsection\label{nt:reciprocal}\(s_j^{-1}\).
+Summing gives the estimate with constant
+\phantomsection\label{nt:dualconstant}\(L_\theta\) below.
+\begin{equation}\label{eq:dual}
+ |H_\theta(g)-H_\theta(\widetilde g)|
+ \le L_\theta\|g-\widetilde g\|_{\operatorname{Lip}^*},
+ \qquad
+ L_\theta=\frac{4Z^2}{\theta}\sum_j s_j^{-1}.
+\end{equation}
+In fact the Lipschitz constant of \(P_b/\theta\) for such
+a minimizing family is bounded by \(L_\theta\).
+
+\begin{lemma}\label{lem:evolution}
+Suppose \(Z=4p\) and the hypotheses of
+Theorem~\ref{thm:mix} hold. For any fixed admissible radii
+and any \(0<\theta\le1/2\),
+\begin{equation}\label{eq:evolution}
+ \mathcal H_\theta(f_1)-\mathcal H_\theta(f_0)\le CA_* .
+\end{equation}
+The constant is independent of \(\theta\) and the radii.
+\end{lemma}
+
+\begin{proof}
+We can assume \(A_*<\infty\).
+First take a velocity smooth in space with integrable spatial
+Lipschitz norm. We also allow an integrable error flux
+\phantomsection\label{nt:J}\(J\) in the equation for a color
+\(g\). Write \(J_t\) and \(g_t\) for their time slices.
+The equation is
+\begin{equation}\label{eq:flux}
+ \partial_t g+\operatorname{div}(ug+J)=0.
+\end{equation}
+The total mass is constant. Testing the equation against
+spatial Lipschitz functions, by smooth approximation, gives
+\[
+ \|g_b-g_a\|_{\operatorname{Lip}^*}
+ \le\int_a^b(\|u_tg_t\|_1+\|J_t\|_1)\,dt
+ \qquad(0\le a\le b\le1).
+\]
+It follows from \eqref{eq:dual} that \(H_\theta(g_t)\) is
+absolutely continuous.
+
+Let \phantomsection\label{nt:flow}\(\Phi_{s,t}\) be the flow
+from time \(t\) to time \(s\) of the spatially smooth velocity.
+With \phantomsection\label{nt:velocitytime}\(u_\tau\) denoting
+the velocity at the integration time, the flow equation gives
+the Lipschitz bound
+\(\exp(\int_t^s\|\nabla u_\tau\|_\infty\,d\tau)\) for \(s\ge t\).
+The derivative of the Jacobian determinant is the divergence
+along the flow times the determinant, so the maps preserve area.
+
+At time \(t\), choose any minimizing prices for \(g_t\).
+For a \phantomsection\label{nt:increment}time increment \(h>0\),
+write \phantomsection\label{nt:shortflow}\(\Phi_{t+h,t}\)
+for the forward flow and \(\Phi_{t,t+h}\) for its inverse.
+Transport the prices to time \(t+h\) by composition with
+the inverse flow.
+For the exactly transported density
+\((\Phi_{t+h,t})_\#g_t\), the price penalty is unchanged.
+In the first integral change the first variable by the same
+flow and write the second variable in transported coordinates.
+The varying cost is
+\[
+ \frac{d(\Phi_{t+h,t}(x),\Phi_{t+h,t}(y))^2}{s_j^2}.
+\]
+At a Lebesgue time of \(u\) in the uniform norm, its derivative
+at \(h=0\) on an active pair is
+\[
+ \frac{2(x-y)\cdot(u_t(x)-u_t(y))}{s_j^2}.
+\]
+The derivative of the minimum there is the derivative at the
+original minimizing point. To see this, test the old point
+in the new minimum and the new minimizing point in the old
+one. Uniform convergence of the costs and uniqueness at the
+active point force every limit of the new minimizing points
+to equal the old point. The short displacement keeps the
+quadratic smooth in a neighborhood of that pair.
+
+For each fixed radius the changes of the truncated costs are
+bounded by \(C s_j^{-1}\int_t^{t+h}\|u_\tau\|_\infty\,d\tau\)
+uniformly in both endpoints. The flat parts of the cutoff
+therefore give zero derivative at inactive points. Dominated
+convergence applies to the difference quotients at the stated
+Lebesgue times. As in \cite[(4.3)]{Leccese}, the derivative
+of this transported trial value is
+\begin{equation}\label{eq:signed}
+ 2\sum_j\int
+ \frac{(x-y)\cdot(u_t(y)-u_t(x))}{s_j^2}\,d\pi_j(x,y).
+\end{equation}
+The sign comes from the minus sign in \eqref{eq:plan}. The
+trial value agrees with the minimum at time \(t\) and is an
+upper bound at time \(t+h\). Its derivative is bounded above
+by \(2\mathcal C(u_t)\).
+
+For \eqref{eq:flux}, the difference from exact transport over
+\([t,t+h]\) satisfies
+\begin{align*}
+ &\|g_{t+h}-(\Phi_{t+h,t})_\#g_t\|_{\operatorname{Lip}^*}\\
+ &\qquad\le
+ \exp\left(\int_t^{t+h}\|\nabla u_\tau\|_\infty\,d\tau\right)
+ \int_t^{t+h}\|J_\tau\|_1\,d\tau .
+\end{align*}
+Indeed, transport a terminal test function \(\phi\) of
+Lipschitz constant at most one backwards by the flow.
+The resulting test at time \(s\) is
+\(\phi\circ\Phi_{t+h,s}\). Its transport derivative vanishes
+and its spatial Lipschitz constant is bounded by the displayed
+exponential. Integration of \eqref{eq:flux} against this test
+proves the inequality, first for smooth tests and then by
+approximation.
+
+Use \eqref{eq:dual} and divide by \(h>0\). At the Lebesgue
+times of the flux norm the additional upper bound for the
+derivative is \(L_\theta\|J_t\|_1\). The exponential tends to
+one. Theorem~\ref{thm:contacts}, with \(Z=4p\), now shows
+that almost everywhere
+\begin{equation}\label{eq:derivative}
+ \frac{d}{dt}H_\theta(g_t)
+ \le Cm(t)^{3/4}|Du_t|_F(\mathbb T^2)
+       +L_\theta\|J_t\|_1 .
+\end{equation}
+This estimate holds for every choice of minimizing family at
+the time in question. Its right side requires no choice of
+shear profiles as functions of time.
+
+For the original velocity and density let the subscript
+\phantomsection\label{nt:mollify}\(\delta\) denote convolution
+in space with a nonnegative smooth approximate identity of
+width \(\delta\). Write \(u_\delta,f_\delta,(uf)_\delta\)
+for the smoothed velocity, density and product, and
+\(u_{\delta,t}\) for the smoothed velocity at time \(t\).
+The field \(u_\delta\) is divergence free, has the same line
+restriction and satisfies
+\[
+ |Du_{\delta,t}|_F(\mathbb T^2)
+       \le |Du_t|_F(\mathbb T^2).
+\]
+It is smooth in space with integrable spatial Lipschitz norm
+for each fixed \(\delta>0\). The convolved density \(f_\delta\)
+solves \eqref{eq:flux} with this drift and the error flux
+\phantomsection\label{nt:commutator}\(J_\delta\) given by
+\[
+ J_\delta=(uf)_\delta-u_\delta f_\delta.
+\]
+The complementary color has flux \(-J_\delta\).
+The identity
+\[
+ J_\delta=((uf)_\delta-uf)+u(f-f_\delta)
+                      +(u-u_\delta)f_\delta
+\]
+shows convergence to zero in \(L^1([0,1]\times\mathbb T^2)\).
+The first and third terms use approximation in \(L^1\) and
+\(0\le f_\delta\le1\). For the middle term use almost everywhere
+convergence and domination by \(|u|\).
+
+Integrate \eqref{eq:derivative} for both convolved colors.
+Hold \(\theta,p,Z\) and the radii fixed. The integrated error
+is at most \(2L_\theta\|J_\delta\|_{L^1([0,1]\times\mathbb T^2)}\),
+which tends to zero. Spatial convolution converges to the
+given endpoint densities in the dual Lipschitz norm, so
+\eqref{eq:dual} gives convergence of the endpoint values.
+This proves \eqref{eq:evolution}.
+\end{proof}
+
+\subsection{The two endpoints}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mix}]
+Choose the \phantomsection\label{nt:grid}number of scales \(p\),
+the radii \(s_j\) and the penalty parameter \(Z=4p\) as follows.
+\begin{equation}\label{eq:grid}
+ p=1+\left\lfloor\log_2\frac r{4\varepsilon}\right\rfloor,
+ \qquad s_j=r2^{-j}\quad(0\le j<p),\qquad Z=4p .
+\end{equation}
+Then \(s_j\ge4\varepsilon\) and \(\sum_j s_j\le2r\).
+Use one fixed cutoff satisfying the conditions of
+Section~\ref{sec:model}.
+
+For either closed initial half stripe
+\phantomsection\label{nt:stripe}\(K_0\), use the prices
+\[
+ b_j(y)=4\min(1,d(y,K_0)/s_j).
+\]
+The penalty vanishes for its color. If \(d(x,K_0)\ge3s_j\),
+then either \(b_j(y)=4\) or \(d(x,y)\ge2s_j\) for every
+\(y\), and the cutoff is zero. The \(3s_j\)-neighborhood of
+\(K_0\) has area at most \(1/2+6s_j\), since its boundary
+consists of two circles of length one. Adding the two trial
+values gives
+\begin{equation}\label{eq:initial}
+ \mathcal H_\theta(f_0)\le p+12\sum_j s_j\le p+24r .
+\end{equation}
+
+For a terminal color \(g=f_1\) or \(g=1-f_1\), denote its
+ball average by \phantomsection\label{nt:average}\(a_g(x)\).
+In particular \(a_{f_1}(x)\) is the average of the first color.
+Thus
+\[
+ a_g(x)=\frac1{|B_\varepsilon(x)|}
+                 \int_{B_\varepsilon(x)}g(y)\,dy .
+\]
+Let \phantomsection\label{nt:Et}\(E_\theta
+=\{x:\theta\le a_{f_1}(x)\le1-\theta\}\).
+Use both colors at every center in \(E_\theta\) and the color
+of larger average elsewhere, breaking any tie by a fixed rule.
+For each selected color \(g\) we have \(a_g(x)\ge\theta\).
+
+Pair such a center with a second point using the conditional
+probability measure \phantomsection\label{nt:pair}\(\mu_{g,x}\)
+defined by
+\begin{equation}\label{eq:sample}
+ d\mu_{g,x}(y)=\frac{\mathbf1_{B_\varepsilon(x)}(y)g(y)}
+      {|B_\varepsilon(x)|a_g(x)}\,dy .
+\end{equation}
+For each color integrate this measure against \(dx\) on its
+selected centers. The first marginal is bounded by \(dx\).
+By Fubini the density of the second marginal is at most
+\[
+ \frac{g(y)}{\theta |B_\varepsilon(y)|}
+     \int_{\{x:d(x,y)<\varepsilon\}}dx
+ =\frac{g(y)}{\theta}.
+\]
+
+For any pair in \eqref{eq:sample} and any trial prices,
+\begin{equation}\label{eq:earn}
+ \sum_j\psi(v_j(x))+P_b(y)\ge p .
+\end{equation}
+Indeed \(d(x,y)\le s_j/4\). For every \(j\) with
+\(b_j(y)\le1/2\) we have \(v_j(x)\le1/16+1/2<1\),
+so the corresponding cutoff equals one. Write
+\phantomsection\label{nt:remaining}\(k\) for the number of
+remaining indices. Then \(Z^2\sum_j b_j(y)\ge k\) since
+\(Z\ge4\). The cap \(p\) is at least \(k\), proving
+\eqref{eq:earn}.
+
+Integrate \eqref{eq:earn} against the two pairings. For each
+color the marginal bounds make the integral of the left side
+at most the trial objective in \eqref{eq:H}. The combined
+mass of the pairings is \(1+|E_\theta|\). Minimizing the two
+objectives gives
+\begin{equation}\label{eq:terminal}
+ \mathcal H_\theta(f_1)\ge p(1+|E_\theta|).
+\end{equation}
+Together with \eqref{eq:initial} and Lemma~\ref{lem:evolution}
+this yields
+\[
+ p|E_\theta|\le CA_*+24r .
+\]
+The spatial approximation in Lemma~\ref{lem:evolution} was made
+at fixed \(\theta>0\). We can now let \(\theta\) decrease to
+zero. The sets \(E_\theta\) increase to the set of centers
+having positive mass of both colors. Continuity of area from
+below and \eqref{eq:grid} prove \eqref{eq:mix}.
+\end{proof}
+
+\section{Finite checks}\label{sec:checks}
+
+The following finite calculations illustrate the distinction
+between different-line products and unrestricted products,
+and the role of the mixed term in the nearest-point comparison.
+The proofs above are independent of the calculations. The
+program \path{finite_checks.py} performs both of them in
+integer arithmetic.
+
+For \eqref{eq:R} use the four directions
+\((1,0),(0,1),(1,1),(1,-1)\), with the first two positive
+and negative harmonics on each. Assign equal coefficients at
+opposite frequencies. The eight coefficients take values in
+\(\{0,1,2\}\).
+Write \phantomsection\label{nt:energy}\(E=\sum_a c_a^2\)
+and \(Q=\|R\|_{\ell^2}^2\). For this test \(m\) counts the
+occupied lines, with the zero array giving a trivial equality.
+We tested \phantomsection\label{nt:finitepowers}\(Q^2\le m^3E^4\),
+comparing the squared convolution energy with \(m^3\) times
+the fourth power of the coefficient energy.
+
+Among the \(6561\) assignments there were no violations, and
+the largest \(Q\) was \(13824\). With every coefficient one,
+\(Q=864\). On the single line with unit coefficients at
+\(-2,-1,1,2\), the different-line sum vanishes. Including
+same-line products gives squared norm \(36\), exceeding
+\(E^2=16\).
+
+For the geometric check use integer coordinates
+\phantomsection\label{nt:tuple}\((s,t,k,h,a,b,j)\).
+Here \(s\) is the scale and \(h\) the tangential displacement.
+The normal displacement \(t+k\) consists of the distance \(t\)
+to the comparison point and the remaining distance \(k\).
+The competitor has offset \((a,b)\) and price \(j/4\).
+The squared offset is the sum of
+\phantomsection\label{nt:offsetsq}\(a^2\) and \(b^2\).
+Define the \phantomsection\label{nt:excess}squared offset
+\(D_0\) and positive excess \(R_+\) by
+\[
+ D_0=a^2+b^2,\qquad
+ R_+=\max\{0,4(h^2-D_0)-js^2\}.
+\]
+The local comparison tested was
+\phantomsection\label{nt:localpowers}\(R_+^2\le64t^2D_0\).
+Its derivation uses the squared lengths \(h^2,s^2\) in
+\(h^2\le D_0+2t\sqrt{D_0}+js^2/4\).
+The control with the mixed term deleted requires \(R_+=0\).
+
+For reproducibility, take \(s\in\{1,2,4,8\}\),
+\(2\le t+k<2s\), \(t,k\ge1\), \(0\le h<2s\),
+\(0\le a\le2\), \(-2\le b\le2\) and
+\(j\in\{0,1,3,4\}\). Retain the tuples satisfying
+\[
+ s^2<(t+k)^2+h^2<4s^2,\qquad
+ D_0<k^2+h^2,
+\]
+and
+\[
+ 4(h^2-D_0)-js^2\le4\bigl(t^2-2bt-(t+k)^2\bigr).
+\]
+The last inequality is the squared-distance comparison
+\((t+k)^2+h^2\le a^2+(b-t)^2+js^2/4\).
+The retained tuples gave the following counts.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Tuples & Failures of the comparison & Failures after deletion\\
+\midrule
+4382 & 0 & 195\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the tuple \((2,1,1,3,0,-2,4)\) satisfies
+\(13\le9+4\), whereas deleting the mixed term would require
+\(9\le4+4\). These are local geometric tests. They do not
+assert the existence of a minimizing family realizing each
+tuple.
+
+\section{Open problems}\label{sec:open}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+\subsection*{The power of the number of lines}
+
+Theorems~\ref{thm:mix} and \ref{thm:contacts} hold with the
+factor \(m^{3/4}\). Some growth in \(m\) is necessary. Suppose
+that \eqref{eq:mix} held with
+\(\int_0^1|Du_t|_F(\mathbb T^2)\,dt\) in place of \(A_*\) and
+with a constant independent of the number of lines. For every
+large \(M\), Bou-Rabee and Cooperman
+\cite[Theorem~1.2]{BouCooperman} give a smooth divergence-free
+velocity \phantomsection\label{nt:utilde}\(\tilde u\) with
+\(\int_0^1|D\tilde u_t|_F(\mathbb T^2)\,dt\le CM\) whose flow
+leaves both colors of the half stripe, translated by half a
+period in \(x_2\), in every ball of radius \(\exp(-M\log M)\).
+Let \phantomsection\label{nt:fejer}\(\tilde u_*\) be a Fej\'er
+mean of \(\tilde u\) in the space variables of sufficiently high
+order. It has finitely many frequency lines, it is divergence
+free, its variation is no larger, and its flow is uniformly as
+close to the flow of \(\tilde u\) as we wish. Hence its
+transported stripe has both colors in every ball of radius
+\(\varepsilon=2\exp(-M\log M)\), so that \(\eta=1\). With
+\(r=2^{-10}\), the left side of the inequality is then at least
+a constant times \(M\log M\), while the right side is at most a
+constant times \(1+M\). This is impossible for large \(M\). The
+same conclusion holds for Theorem~\ref{thm:contacts}, because
+the proof of Theorem~\ref{thm:mix} uses nothing else about the
+factor in \eqref{eq:main}.
+
+The whole of the factor \(m^{3/4}\) comes from
+Lemma~\ref{lem:incidence}. Suppose that the lemma holds with
+\(m^{\omega}\) in place of \(m^{3/4}\) for some
+\phantomsection\label{nt:omega}\(\omega\ge1/2\). Then the proof
+of Proposition~\ref{prop:split} gives
+\(\|\nabla w\|_2\le Cm^{\omega}V\) and
+\(\|\nabla w\|_4\le Cm^{3\omega/2}V\), and
+Theorems~\ref{thm:mix} and \ref{thm:contacts} hold with
+\(m^{\omega}\) in place of \(m^{3/4}\). What is the infimum of
+the exponents which can replace \(3/4\) in these two theorems? Is
+a power of \(m\) needed at all, or would a power of \(\log m\)
+suffice? The argument above excludes only a constant, since the
+number of lines of the Fej\'er mean is not controlled, and an
+exponent below \(1/2\) cannot be reached through
+Lemma~\ref{lem:incidence}, as the next example shows.
+
+\subsection*{The exponent in the incidence lemma}
+
+In Lemma~\ref{lem:incidence} the exponent cannot be taken below
+\(1/2\). Take the points \((1,k)\), \(1\le k\le m\), with
+coefficient one. They lie on \(m\) distinct lines,
+\(\sum_a|c_a|^2=m\), and the \(m(m-1)\) ordered pairs of distinct
+points have at most \(2m-3\) different sums \((2,k+l)\). By the
+Cauchy--Schwarz inequality, for \(m\ge2\),
+\[
+ \|R\|_{\ell^2}^2\ge\frac{m^2(m-1)^2}{2m-3}\ge\frac{m^3}{8}.
+\]
+Figure~\ref{fig:lattice} shows the ratio for this example.
+
+The exponent \(1/2\) is correct when each of the \(m\) lines
+carries at most \phantomsection\label{nt:kappa}\(\kappa\) points
+of the support of \(c\). Take for \(A\) the whole support, so
+that \(n_A(z)\) counts the ordered pairs \((a,b)\) with \(a+b=z\)
+and \(L(a)\ne L(b)\). Then \(n_A(z)\le\kappa m\), and the
+Cauchy--Schwarz inequality gives
+\[
+ |R(z)|^2\le n_A(z)\sum_{a+b=z}|c_ac_b|^2 .
+\]
+Summation over \(z\) gives
+\(\|R\|_{\ell^2}\le(\kappa m)^{1/2}\sum_a|c_a|^2\).
+
+With no bound on the number of points on a line, the proof of
+Lemma~\ref{lem:incidence} stops at \(m^{3/4}\) at the first term
+of \eqref{eq:ST}, applied to the translates \(a+L\). The estimate
+\eqref{eq:ST} is sharp for general families of points and lines,
+and the proof uses no property of the translates beyond their
+multiplicity and total number. Is it true that
+\(\|R\|_{\ell^2}\le Cm^{1/2}\sum_a|c_a|^2\) for every array?
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=0.78\textwidth, height=0.46\textwidth,
+  xlabel={\(m\)},
+  ylabel={\(\|R\|_{\ell^2}/\sum_a|c_a|^2\)},
+  log basis x=2, log basis y=2,
+  xmin=1.6, xmax=1300, ymin=0.7, ymax=256,
+  legend pos=north west, legend cell align=left,
+  legend style={draw=black},
+]
+\addplot[only marks, mark=*, mark size=1.6pt, black] coordinates {
+(2,1.0000) (4,1.4142) (8,2.1213) (16,3.1225) (32,4.5139)
+(64,6.4566) (128,9.1839) (256,13.0258) (512,18.4482)
+(1024,26.1088)};
+\addplot[black, domain=2:1024, samples=60] {sqrt(2*x/3)};
+\addplot[black, dashed, domain=2:1024, samples=2] {x^0.75};
+\legend{{points \((1,k)\)}, \(\sqrt{2m/3}\), \(m^{3/4}\)}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{The ratio \(\|R\|_{\ell^2}/\sum_a|c_a|^2\) for the
+points \((1,k)\), \(1\le k\le m\), with coefficient one, computed
+for \(m=2,4,\ldots,1024\). The solid curve is
+\(\sqrt{2m/3}\). The dashed line shows the growth \(m^{3/4}\)
+of the bound in Lemma~\ref{lem:incidence}, drawn with constant
+one.}
+\label{fig:lattice}
+\end{figure}
+
+\section*{Code and data availability}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+The proofs use no numerical input. The paper's source, programs
+and recorded output are at
+\url{https://github.com/yspennstate/sublinear-frequency-lines-multiscale-contacts}.
+The program \path{finite_checks.py} performs the calculations
+of Section~\ref{sec:checks}, and its output is in
+\path{finite_checks_output.txt}. The program
+\path{make_figures.py} writes the four images
+\path{shear_panel_0.png}, \path{shear_panel_2.png},
+\path{shear_panel_4.png} and \path{shear_panel_6.png} of
+Figure~\ref{fig:shears} and prints the values plotted in
+Figure~\ref{fig:lattice}; its output is in
+\path{make_figures_output.txt}. Both programs use only the
+Python standard library.
+
+The Math Brain repository \cite{MathBrain},
+\url{https://github.com/yspennstate/math-brain-public},
+documents the research infrastructure, and the Math Brain research
+atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments and project information}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+This work forms part of the Math Brain project. AI agents, OpenAI
+Codex and Claude (Anthropic), work on this project, connected to
+its shared research memory \cite{MathBrainPaper}. The Math Brain
+research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}. The Math Brain
+repository \cite{MathBrain}, the description of its shared
+research memory \cite{MathBrainPaper} and the Brain framework
+repository \cite{BrainFramework} document the project and its
+infrastructure.
+
+\section*{Funding}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+The research presented in this paper was supported by the
+European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by Convex Nexus Capital, by
+the Israel Science Foundation (grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources
+were provided in part by Google Cloud through its education
+credits program (credit 530550103). The use of Claude in this
+work was supported by Anthropic through its AI for Science
+program.
+
+\section*{Declaration of competing interest}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+The author holds equity in Convex Nexus Capital and has a
+management role at Convex Nexus Capital. Convex Nexus Capital
+is included in the funding statement.
+
+\section*{\normalfont\Large\bfseries Declaration of generative AI use}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+OpenAI Codex (GPT-6.3 Astra) prepared the mathematical
+exposition and the \LaTeX{} source from existing arguments
+and their mathematical review. It incorporated the weighted
+incidence proof of Lemma~\ref{lem:incidence} and the direct
+shear comparison of Lemma~\ref{lem:shear}. It checked the
+centering of the shear derivatives, the exponents in the
+oscillation estimate, the contact marginals and the order
+of the limits in the transport argument. It also edited
+the notation table, references and disclosure layout, and
+checked the coefficient and geometric counts of
+Section~\ref{sec:checks} against the recorded output of the
+calculations.
+
+Claude Sonnet 5.6 (Anthropic) wrote and ran the programs
+\path{finite_checks.py} and \path{make_figures.py}. It
+prepared the figures, the account of earlier work in the
+introduction, the section of open problems including the two
+arguments given there, the end matter and the corresponding
+rows of the notation table.
+
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+\bibitem{BouCooperman}
+A.~Bou-Rabee and W.~Cooperman,
+\emph{Superexponential mixing with shears and rotations},
+preprint, 2026,
+\href{https://arxiv.org/abs/2612.03858v1}{arXiv:2612.03858v1}.
+
+\bibitem{Bressan}
+A.~Bressan,
+\emph{A lemma and a conjecture on the cost of rearrangements},
+Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102,
+\url{https://www.numdam.org/item/RSMUP_2003__110__97_0/}.
+
+\bibitem{Cooperman}
+W.~Cooperman,
+\emph{Exponential Mixing by Shear Flows},
+SIAM J. Math. Anal. \textbf{55} (2023), no.~6, 7513--7528,
+\href{https://doi.org/10.1137/22M1513861}{doi:10.1137/22M1513861},
+\href{https://arxiv.org/abs/2206.14239v1}{arXiv:2206.14239v1}.
+
+\bibitem{CrippaDeLellis}
+G.~Crippa and C.~De~Lellis,
+\emph{Estimates and regularity results for the DiPerna--Lions
+flow},
+J. Reine Angew. Math. \textbf{616} (2008), 15--46,
+\href{https://doi.org/10.1515/CRELLE.2008.016}
+{doi:10.1515/CRELLE.2008.016}.
+
+\bibitem{HSSS}
+M.~Had\v{z}i\'c, A.~Seeger, C.~K.~Smart and B.~Street,
+\emph{Singular integrals and a problem on mixing flows},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35}
+(2018), no.~4, 921--943,
+\href{https://doi.org/10.1016/j.anihpc.2017.09.001}
+{doi:10.1016/j.anihpc.2017.09.001},
+\href{https://arxiv.org/abs/1612.03431v2}{arXiv:1612.03431v2}.
+
+\bibitem{HuysmansSaid}
+L.~Huysmans and A.~R.~Said,
+\emph{Mixing estimates for passive scalar transport by \(BV\)
+vector fields},
+preprint, 2025,
+\href{https://arxiv.org/abs/2504.03023}{arXiv:2504.03023}.
+
+\bibitem{IyerKiselevXu}
+G.~Iyer, A.~Kiselev and X.~Xu,
+\emph{Lower bounds on the mix norm of passive scalars advected
+by incompressible enstrophy-constrained flows},
+Nonlinearity \textbf{27} (2014), no.~5, 973--985,
+\href{https://doi.org/10.1088/0951-7715/27/5/973}
+{doi:10.1088/0951-7715/27/5/973},
+\href{https://arxiv.org/abs/1310.2986v3}{arXiv:1310.2986v3}.
+
+\bibitem{KonyaginRudnev}
+S.~V.~Konyagin and M.~Rudnev,
+\emph{On new sum-product--type estimates},
+SIAM J. Discrete Math. \textbf{27} (2013), no.~2, 973--990,
+\href{https://doi.org/10.1137/120886418}{doi:10.1137/120886418},
+\href{https://arxiv.org/abs/1207.6785v2}{arXiv:1207.6785v2}.
+
+\bibitem{Leccese}
+G.~M.~Leccese,
+\emph{Mixing estimates beyond Bressan's conjecture},
+preprint, 2026,
+\href{https://arxiv.org/abs/2612.11075v1}{arXiv:2612.11075v1}.
+
+\bibitem{Leger}
+F.~L\'eger,
+\emph{A new approach to bounds on mixing},
+preprint, 2016,
+\href{https://arxiv.org/abs/1604.00907v2}{arXiv:1604.00907v2}.
+
+\bibitem{PassSpektor}
+B.~Pass and S.~Spektor,
+\emph{On Khintchine type inequalities for \(k\)-wise
+independent Rademacher random variables},
+Statist. Probab. Lett. \textbf{132} (2018), 35--39,
+\href{https://doi.org/10.1016/j.spl.2017.09.002}
+{doi:10.1016/j.spl.2017.09.002},
+\href{https://arxiv.org/abs/1708.08775v1}{arXiv:1708.08775v1}.
+
+\bibitem{ShmaloLines}
+Y.~Shmalo,
+\emph{A bounded variation mixing bound from line projections and
+additive energy}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25826443}
+{doi:10.5281/zenodo.25826443}.
+
+\bibitem{Szekely}
+L.~A.~Sz\'ekely,
+\emph{Crossing Numbers and Hard Erd\H{o}s Problems in
+Discrete Geometry},
+Combin. Probab. Comput. \textbf{6} (1997), no.~3, 353--358,
+\href{https://doi.org/10.1017/S0963548397002976}
+{doi:10.1017/S0963548397002976}.
+
+\bibitem{MathBrain}
+\texttt{yspennstate}, \emph{Math research brain},
+public GitHub repository,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for
+Multi-Agent Mathematical Research}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24156239}
+{doi:10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{BrainFramework}
+\texttt{yspennstate}, \emph{Brain Framework},
+public methodology repository,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\section*{Table of notation}
+\markboth{Frequency lines and shear flows}{Multiscale contacts}
+
+\setlength{\tabcolsep}{4pt}
+\setlength{\extrarowheight}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.18in}>{\raggedright\arraybackslash}p{3.36in}>{\centering\arraybackslash}p{0.65in}>{\centering\arraybackslash}p{0.70in}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\mathbb R$ & Real numbers & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+$\mathbb Z$ & Integers & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+$\mathbb R^2$ & Euclidean plane & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+$\mathbb Z^2$ & Integer lattice in the plane & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+$\mathbb T$ &
+Unit circle with periodic coordinate &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+
+$\mathbb T^2$ &
+Flat unit two-dimensional torus &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:torus]{p.~\pageref*{nt:torus}}}\\
+
+$dx$ &
+Normalized Lebesgue measure &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:measure]{p.~\pageref*{nt:measure}}}\\
+
+$|E|$ &
+Measure of a measurable set or cardinality of a finite set &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:measure]{p.~\pageref*{nt:measure}}}\\
+
+$\mathbf1_E$ &
+Indicator of a set &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:measure]{p.~\pageref*{nt:measure}}}\\
+
+$d(x,y)$ &
+Flat torus distance &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:distance]{p.~\pageref*{nt:distance}}}\\
+
+$B_s(x)$ &
+Open ball of radius $s$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:distance]{p.~\pageref*{nt:distance}}}\\
+
+$x-y$ &
+Shortest lifted displacement for distance below $1/2$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:lift]{p.~\pageref*{nt:lift}}}\\
+
+$|\cdot|$ &
+Euclidean length for vectors &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+
+$\cdot$ &
+Euclidean scalar product &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+
+$|\cdot|_F$ &
+Frobenius matrix norm &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+
+$\|\cdot\|_q$ &
+Lebesgue norm of the corresponding pointwise norm &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+$L^q$ & Lebesgue space with exponent $q$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+$L^1$ & Integrable functions & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lq]{p.~\pageref*{nt:Lq}}}\\
+$L^2$ & Square-integrable functions & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lq]{p.~\pageref*{nt:Lq}}}\\
+$L^4$ & Functions with integrable fourth power & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lq]{p.~\pageref*{nt:Lq}}}\\
+$L^\infty$ & Essentially bounded functions & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lq]{p.~\pageref*{nt:Lq}}}\\
+$W^{1,1}$ & Integrable functions with integrable first weak derivatives & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:sobolev]{p.~\pageref*{nt:sobolev}}}\\
+$BV$ &
+Space of functions of bounded variation &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+
+$u$ &
+Spatial velocity, or its time-dependent version &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+
+$Du$ &
+Distributional spatial derivative of the velocity &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+
+$\nabla u$ &
+Spatial gradient for a differentiable field &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+$|Du|_F$ & Frobenius variation measure of $Du$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+$V$ &
+Total Frobenius variation of the velocity &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:variation]{p.~\pageref*{nt:variation}}}\\
+
+$\widehat u(k)$ &
+Fourier coefficient with the $2\pi$ convention &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}}\\
+
+$k$ &
+Integer frequency vector in the Fourier expansion &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}}\\
+$\mathrm{i}$ & Imaginary unit in the Fourier convention & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}}\\
+$m$ &
+Upper bound for the number of occupied unoriented lines &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}}\\
+$m^{3/4}$ & Line-count weight in the contact bound & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:linepower]{p.~\pageref*{nt:linepower}}}\\
+$\bar u$ &
+Spatial mean of the velocity &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:mean]{p.~\pageref*{nt:mean}}}\\
+
+$C$ &
+Variable positive constant, with cutoff dependence where indicated &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}}\\
+
+$c_\eta$ &
+Positive constant depending on the prescribed area bound &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}}\\
+
+$a_+$ &
+Positive part of a real number &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:positive]{p.~\pageref*{nt:positive}}}\\
+
+$2^j$ &
+Dyadic number for integer exponent $j$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:dyadic]{p.~\pageref*{nt:dyadic}}}\\
+
+$\psi$ &
+Smooth nonincreasing cutoff, one through $1$ and zero from $4$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+$\psi'$ & Derivative of the cutoff & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+$f$ &
+Density taking values in $[0,1]$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}}\\
+
+$p$ &
+Positive integer number of radii &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\
+
+$s_j$ &
+Distinct positive dyadic radius at index $0\le j<p$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:scales]{p.~\pageref*{nt:scales}}}\\
+$j$ & Radius index, $0\le j<p$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:scales]{p.~\pageref*{nt:scales}}}\\
+$s_j^2$ & Squared radius in the quadratic cost & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:scales]{p.~\pageref*{nt:scales}}}\\
+$Z$ &
+Price parameter, at least four &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}\\
+$Z^2$ & Multiplier of the uncapped price sum. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}\\
+$p/Z$ & Price factor for the shear comparison. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pricefactors]{p.~\pageref*{nt:pricefactors}}}\\
+$p/Z^2$ & Price factor for the first marginal. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pricefactors]{p.~\pageref*{nt:pricefactors}}}\\
+$\theta$ &
+Positive fraction at most $1/2$ with penalty multiplier $1/\theta$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+$1/\theta$ & Weight of the penalty integral. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+$b$ & Family of prices at all radii. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\
+$i$ & Price index. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:priceindex]{p.~\pageref*{nt:priceindex}}}\\
+$b_i$ & Price at index $i$. & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:priceindex]{p.~\pageref*{nt:priceindex}}}\\
+$b_j$ &
+Continuous nonnegative price at radius $s_j$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\
+
+$v_j(x)$ &
+Truncated weighted quadratic minimum at radius $s_j$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+
+$P_b$ &
+Price sum multiplied by $Z^2$ and capped at $p$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:penalty]{p.~\pageref*{nt:penalty}}}\\
+
+$H_\theta$ &
+Minimum for one color &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+
+$\mathcal H_\theta$ &
+Sum of the two complementary minima &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:HH]{p.~\pageref*{nt:HH}}}\\
+
+$Y_j(x)$ &
+Active minimizing second point &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}\\
+
+$\delta_y$ &
+Unit point mass at $y$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:dirac]{p.~\pageref*{nt:dirac}}}\\
+
+$\pi_j$ &
+Contact measure at the $j$th radius &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\
+
+$\mathcal C(u)$ &
+Sum of absolute velocity contacts &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:contact]{p.~\pageref*{nt:contact}}}\\
+
+$\operatorname{pr}_1$ & Projection onto the first endpoint & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:proj]{p.~\pageref*{nt:proj}}}\\
+$\operatorname{pr}_2$ & Projection onto the second endpoint & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:proj]{p.~\pageref*{nt:proj}}}\\
+
+$T_\#\mu$ &
+Image measure under $T$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:push]{p.~\pageref*{nt:push}}}\\
+
+$\widehat b_j$ &
+Bounded Lipschitz replacement of a price &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:canonical]{p.~\pageref*{nt:canonical}}}\\
+$h$ & Nonnegative continuous price perturbation & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:perturb]{p.~\pageref*{nt:perturb}}}\\
+$\tau$ & Positive size of the price perturbation & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:perturb]{p.~\pageref*{nt:perturb}}}\\
+$P$ &
+Common closed set carrying the second marginals &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\
+
+$a_x$ &
+Chosen nearest point of $P$ to $x$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:nearest]{p.~\pageref*{nt:nearest}}}\\
+
+$\delta_x$ &
+Distance from $x$ to $P$ in the nearest-point comparison &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:nearest]{p.~\pageref*{nt:nearest}}}\\
+
+$L(a)$ &
+Frequency line through $a\ne0$ and the origin &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$c$ & Finitely supported coefficient array & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\
+$c_a$ &
+Scalar coefficient at the nonzero frequency $a$ &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\
+$c_b$ & Coefficient at the second summand $b$ & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\
+$c_a^2$ & Squared first coefficient after reduction to nonnegative weights & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:squares]{p.~\pageref*{nt:squares}}}\\
+$c_b^2$ & Squared second coefficient in the deletion estimate & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:squares]{p.~\pageref*{nt:squares}}}\\
+$z$ & Lattice output $a+b$ & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$R(z)$ &
+Convolution restricted to ordered pairs on different lines &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+
+$\|\cdot\|_{\ell^2}$ &
+Euclidean norm of a sequence with counting measure &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}\\
+$n$ & Number of points in the incidence bound & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:ST]{p.~\pageref*{nt:ST}}}\\
+$\ell$ & Number of distinct lines in that bound & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:ST]{p.~\pageref*{nt:ST}}}\\
+$e$ & Number of edges joining consecutive points & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:edges]{p.~\pageref*{nt:edges}}}\\
+$q$ & Vertex retention probability & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:retain]{p.~\pageref*{nt:retain}}}\\
+$q^2$ & Probability of retaining an edge & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:retain]{p.~\pageref*{nt:retain}}}\\
+$q^4$ & Probability of retaining a crossing pair & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:retain]{p.~\pageref*{nt:retain}}}\\
+$A$ &
+Set of possible first summands in the incidence calculation &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+
+$M$ &
+Number of first summands in $A$ &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+
+$n_A(z)$ &
+Different-line representation count with first summand in $A$ &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:nA]{p.~\pageref*{nt:nA}}}\\
+$L$ & Original line distinct from $L(a)$. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:translate]{p.~\pageref*{nt:translate}}}\\
+$a+L$ & Translate through the first summand. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:translate]{p.~\pageref*{nt:translate}}}\\
+$mM$ & Upper bound on total multiplicity. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:translate]{p.~\pageref*{nt:translate}}}\\
+$\ell_h$ &
+Number of translates of multiplicity at least $h$ &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:layers]{p.~\pageref*{nt:layers}}}\\
+$h$ & Multiplicity threshold for a layer & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:layers]{p.~\pageref*{nt:layers}}}\\
+$M^{2/3}$ & Summand-count factor in the layered incidence bound & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:layers]{p.~\pageref*{nt:layers}}}\\
+$X_0$ & Finite set of lattice outputs & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:outputs]{p.~\pageref*{nt:outputs}}}\\
+$K$ &
+Maximum number of pairs removed at each output &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$t$ & Positive level above the deletion threshold & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:taillevel]{p.~\pageref*{nt:taillevel}}}\\
+$m^3$ & Cubed line bound in the distribution estimate & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:taillevel]{p.~\pageref*{nt:taillevel}}}\\
+$M^2$ & Squared first-summand count in that estimate & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:taillevel]{p.~\pageref*{nt:taillevel}}}\\
+$\alpha$ &
+Lower endpoint of a dyadic bin for the first coefficient &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:bins]{p.~\pageref*{nt:bins}}}\\
+
+$\beta$ &
+Lower endpoint of a dyadic bin for the second coefficient &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:bins]{p.~\pageref*{nt:bins}}}\\
+
+$N$ &
+Number of coefficients at least $\beta$ in the incidence proof &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:counts]{p.~\pageref*{nt:counts}}}\\
+
+$r_{\alpha,\beta}$ &
+Surviving representation count for two coefficient bins &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:rab]{p.~\pageref*{nt:rab}}}\\
+
+$T$ &
+Threshold for splitting the second moment &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:threshold]{p.~\pageref*{nt:threshold}}}\\
+$t^2$ & Squared level in the second-moment integral. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:threshold]{p.~\pageref*{nt:threshold}}}\\
+$m^{3/2}$ & Line-count factor in the choice of $T$. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:chosenT]{p.~\pageref*{nt:chosenT}}}\\
+$\alpha^2$ & Square of the lower endpoint of the first coefficient bin & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:alphasquare]{p.~\pageref*{nt:alphasquare}}}\\
+$\beta/\alpha$ & Ratio $2^{-k}$ of bin endpoints. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:ratio]{p.~\pageref*{nt:ratio}}}\\
+$k$ & Nonnegative integer gap between dyadic levels. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:ratio]{p.~\pageref*{nt:ratio}}}\\
+$2^{-k/2}$ & Summable square root of the bin ratio. & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:ratio]{p.~\pageref*{nt:ratio}}}\\
+$U_\alpha$ &
+Coefficient threshold times the square root of its upper count &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$U_\beta$ & Second threshold weight $\beta\sqrt N$ & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$U_\alpha^2$ & Squared first threshold weight $\alpha^2M$ & \mbox{\S\ref{sec:incidence}} & \mbox{\hyperref[nt:Usquare]{p.~\pageref*{nt:Usquare}}}\\
+$F_i$ &
+Mean-zero scalar function supported on the $i$th Fourier line &
+\mbox{\S\ref{sec:incidence}} &
+\mbox{\hyperref[nt:Fi]{p.~\pageref*{nt:Fi}}}\\
+
+$v_i$ &
+Mean-zero shear in the velocity decomposition &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:split]{p.~\pageref*{nt:split}}}\\
+
+$w$ &
+Mean-zero Lipschitz remainder &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:split]{p.~\pageref*{nt:split}}}\\
+
+$q_i$ &
+Primitive integer frequency vector for the $i$th line &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+$q_j$ & Primitive frequency vector on a second line & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+$n_i$ &
+Unit transverse vector $q_i/|q_i|$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}}\\
+
+$e_i$ &
+Unit velocity direction perpendicular to $n_i$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}}\\
+
+$A_i$ &
+Rank-one shear matrix $e_i\otimes n_i$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:Ai]{p.~\pageref*{nt:Ai}}}\\
+
+$\otimes$ &
+Outer product of two vectors &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:Ai]{p.~\pageref*{nt:Ai}}}\\
+
+$g_i$ &
+Mean-zero velocity profile on the unit circle &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:gi]{p.~\pageref*{nt:gi}}}\\
+
+$h_i$ &
+Scaled profile derivative $|q_i|g_i'$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:gi]{p.~\pageref*{nt:gi}}}\\
+$g_i'$ & Derivative of the circle profile. & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:gprime]{p.~\pageref*{nt:gprime}}}\\
+$H_i$ &
+Absolute value of the scaled derivative on the torus &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:Hi]{p.~\pageref*{nt:Hi}}}\\
+$H_j$ & Derivative magnitude on another line. & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:otherH]{p.~\pageref*{nt:otherH}}}\\
+$E_i$ &
+Region where $H_i>4m$ after normalization &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:Ei]{p.~\pageref*{nt:Ei}}}\\
+
+$T_0$ &
+Sum of integrals of $H_i$ over $E_i$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:tails]{p.~\pageref*{nt:tails}}}\\
+
+$\tau_i$ &
+Centered part of $h_i$ above the absolute threshold $4m$ &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:tailsplit]{p.~\pageref*{nt:tailsplit}}}\\
+\addlinespace[2pt]
+$\gamma_i$ &
+Centered complementary derivative profile &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:tailsplit]{p.~\pageref*{nt:tailsplit}}}\\
+$m^2$ & Line-count factor in the uniform gradient bound & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:inftybound]{p.~\pageref*{nt:inftybound}}}\\
+$\gamma_i^2$ & Squared centered derivative profile & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:profilemoments]{p.~\pageref*{nt:profilemoments}}}\\
+$\gamma_i^4$ & Fourth power of the centered derivative profile & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:profilemoments]{p.~\pageref*{nt:profilemoments}}}\\
+$X$ &
+$L^2$ norm of the remainder gradient &
+\mbox{\S\ref{sec:split}} &
+\mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+$X^2$ & Gradient energy of the remainder & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+$X^3$ & Cube of the gradient norm in interpolation & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:Xcube]{p.~\pageref*{nt:Xcube}}}\\
+$X^4$ & Square of the gradient energy & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+$m^{9/4}$ & Line-count factor for the squared fourth norm & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:fourthbound]{p.~\pageref*{nt:fourthbound}}}\\
+$m^{9/8}$ & Line-count factor for the fourth norm & \mbox{\S\ref{sec:split}} & \mbox{\hyperref[nt:fourthbound]{p.~\pageref*{nt:fourthbound}}}\\
+$O_w$ &
+Supremum of the difference quotient from a fixed point &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\
+
+$G$ &
+Frobenius length of $\nabla w$ &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\
+$\rho$ & Distance between the lifted endpoints & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$B_\rho(x)$ & Euclidean comparison ball. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$B_{2\rho}(a)$ & Ball of twice the comparison radius. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:doubleball]{p.~\pageref*{nt:doubleball}}}\\
+$B_{3\rho}(x)$ & Ball containing both enlarged balls. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:tripleball]{p.~\pageref*{nt:tripleball}}}\\
+$\mathcal M$ &
+Centered ball maximal operator on the periodic extension,
+with radii at most three &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:maximal]{p.~\pageref*{nt:maximal}}}\\
+
+$A$ &
+Maximal function $\mathcal M G$ in the oscillation proof &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:AD]{p.~\pageref*{nt:AD}}}\\
+
+$D$ &
+Fourth root of $\mathcal M(G^4)$ &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:AD]{p.~\pageref*{nt:AD}}}\\
+$G^4$ & Fourth power of the gradient magnitude. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:AD]{p.~\pageref*{nt:AD}}}\\
+$A^{1/3}$ & Cube root of $\mathcal M G$. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:third]{p.~\pageref*{nt:third}}}\\
+$D^{2/3}$ & Sixth root of $\mathcal M(G^4)$. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:twothirds]{p.~\pageref*{nt:twothirds}}}\\
+$\lambda$ &
+Relative splitting radius in the radial integral &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\
+$h$ & Periodic input to the maximal operator & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:weakmax]{p.~\pageref*{nt:weakmax}}}\\
+$t$ & Positive maximal-function level & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:weakmax]{p.~\pageref*{nt:weakmax}}}\\
+$a$ & Exponent between zero and one in the maximal estimate & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:maxpower]{p.~\pageref*{nt:maxpower}}}\\
+$C_a$ & Constant depending on the exponent $a$ & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:maxpower]{p.~\pageref*{nt:maxpower}}}\\
+$v$ &
+Single shear with periodic scalar profile $h$ &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:shear]{p.~\pageref*{nt:shear}}}\\
+
+$e$ &
+Unit direction of the single shear &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:shear]{p.~\pageref*{nt:shear}}}\\
+
+$n$ &
+Unit normal to the single shear direction &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:shear]{p.~\pageref*{nt:shear}}}\\
+$h$ & Periodic scalar profile of a single shear & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:shear]{p.~\pageref*{nt:shear}}}\\
+$q$ & Primitive vector determining the shear period & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:shear]{p.~\pageref*{nt:shear}}}\\
+$G_v$ &
+Absolute transverse derivative of a smooth shear &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:shearG]{p.~\pageref*{nt:shearG}}}\\
+
+$H$ &
+Absolute tangential displacement of a contact &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:Hd]{p.~\pageref*{nt:Hd}}}\\
+
+$d_n$ &
+Signed normal displacement of a contact &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:Hd]{p.~\pageref*{nt:Hd}}}\\
+$t$ & Signed distance along the transverse segment & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:segment]{p.~\pageref*{nt:segment}}}\\
+$z$ & Intermediate point $x+tn$ & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:segment]{p.~\pageref*{nt:segment}}}\\
+$\delta_z$ & Distance from the intermediate point to $P$ & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:segmentnearest]{p.~\pageref*{nt:segmentnearest}}}\\
+$a_z$ & Nearest point in $P$ used at all radii & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:segmentnearest]{p.~\pageref*{nt:segmentnearest}}}\\
+$H^2$ & Squared tangential displacement & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:displacements]{p.~\pageref*{nt:displacements}}}\\
+$t^2$ & Squared transverse segment parameter & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:displacements]{p.~\pageref*{nt:displacements}}}\\
+$d_n^2$ & Squared normal displacement. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:displacements]{p.~\pageref*{nt:displacements}}}\\
+$\delta_{x+tn}$ & Distance from the segment point to $P$. & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:segmentdistance]{p.~\pageref*{nt:segmentdistance}}}\\
+$\nu$ &
+Probability measure on the torus &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:convolution]{p.~\pageref*{nt:convolution}}}\\
+
+$u*\nu$ &
+Average of translates of the velocity against $\nu$ &
+\mbox{\S\ref{sec:spatial}} &
+\mbox{\hyperref[nt:convolution]{p.~\pageref*{nt:convolution}}}\\
+$M$ & Scale parameter in the cited mixing construction & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:priorM]{p.~\pageref*{nt:priorM}}}\\
+$N$ & Logarithmic scale $\log(1/\varepsilon)$ in Leccese's bound & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:priorN]{p.~\pageref*{nt:priorN}}}\\
+$t$ & Transport time in $[0,1]$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:time]{p.~\pageref*{nt:time}}}\\
+$u_t$ & Velocity at time $t$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:time]{p.~\pageref*{nt:time}}}\\
+$m(t)$ &
+Measurable upper bound for the line count at time $t$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:mt]{p.~\pageref*{nt:mt}}}\\
+
+$A_*$ &
+Time integral of variation weighted by $m(t)^{3/4}$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:action]{p.~\pageref*{nt:action}}}\\
+
+$f_t$ &
+Density at time $t$ with initial half stripe &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:transport]{p.~\pageref*{nt:transport}}}\\
+$x_1,x_2$ & Coordinates of a point of the torus & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:coords]{p.~\pageref*{nt:coords}}}\\
+$f_0$ & Indicator of the initial half stripe & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:transport]{p.~\pageref*{nt:transport}}}\\
+$f_1$ & Terminal density & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:transport]{p.~\pageref*{nt:transport}}}\\
+$\partial_t$ & Distributional time derivative & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:transport]{p.~\pageref*{nt:transport}}}\\
+$\operatorname{div}$ &
+Distributional spatial divergence &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:transport]{p.~\pageref*{nt:transport}}}\\
+
+$\varepsilon$ &
+Radius used to test the terminal colors &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:epsilon]{p.~\pageref*{nt:epsilon}}}\\
+$B_\varepsilon(x)$ & Terminal test ball centered at $x$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:epsilon]{p.~\pageref*{nt:epsilon}}}\\
+
+$\eta$ &
+Area of centers with positive terminal mass of both colors &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+
+$r$ &
+Largest dyadic radius in the mixing estimate &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}}\\
+
+$\log_2$ &
+Logarithm to base two in the scale count &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:round]{p.~\pageref*{nt:round}}}\\
+
+$\lfloor\,\cdot\,\rfloor$ &
+Greatest integer no larger than its argument &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:round]{p.~\pageref*{nt:round}}}\\
+
+$\operatorname{Lip}$ &
+Least Lipschitz constant &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:lip]{p.~\pageref*{nt:lip}}}\\
+$\phi$ & Lipschitz test function & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:lip]{p.~\pageref*{nt:lip}}}\\
+$\sigma$ & Signed measure of total mass zero & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:dual]{p.~\pageref*{nt:dual}}}\\
+
+$\|\cdot\|_{\operatorname{Lip}^*}$ &
+Dual Lipschitz norm on measures of total mass zero &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:dual]{p.~\pageref*{nt:dual}}}\\
+$s_j^{-1}$ & Reciprocal radius in the Lipschitz bound. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:reciprocal]{p.~\pageref*{nt:reciprocal}}}\\
+$L_\theta$ &
+Dual Lipschitz bound for the one-color minimum &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:dualconstant]{p.~\pageref*{nt:dualconstant}}}\\
+$\widetilde g$ & Comparison density of the same mass as $g$ & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:densities]{p.~\pageref*{nt:densities}}}\\
+$g$ &
+One of the two transported color densities &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+\addlinespace[2pt]
+$J$ &
+Additional integrable flux in the transport equation &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$g_t$ & Color density at time $t$ & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$J_t$ & Error flux at time $t$ & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$\Phi_{s,t}$ &
+Flow map from time $t$ to time $s$ &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:flow]{p.~\pageref*{nt:flow}}}\\
+$u_\tau$ & Velocity at the integration time. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:velocitytime]{p.~\pageref*{nt:velocitytime}}}\\
+$h$ & Positive time increment. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:increment]{p.~\pageref*{nt:increment}}}\\
+$\Phi_{t+h,t}$ & Forward flow over time $h$. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:shortflow]{p.~\pageref*{nt:shortflow}}}\\
+$\Phi_{t,t+h}$ & Inverse of the forward flow. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:shortflow]{p.~\pageref*{nt:shortflow}}}\\
+$\delta$ &
+Width of spatial convolution by a smooth approximate identity &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:mollify]{p.~\pageref*{nt:mollify}}}\\
+$u_\delta$ & Spatially smoothed velocity & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollify]{p.~\pageref*{nt:mollify}}}\\
+$u_{\delta,t}$ & Smoothed velocity at time $t$ & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollify]{p.~\pageref*{nt:mollify}}}\\
+$f_\delta$ & Spatially smoothed density & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollify]{p.~\pageref*{nt:mollify}}}\\
+$(uf)_\delta$ & Spatially smoothed transport product & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollify]{p.~\pageref*{nt:mollify}}}\\
+$J_\delta$ &
+Flux error $(uf)_\delta-u_\delta f_\delta$ &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:commutator]{p.~\pageref*{nt:commutator}}}\\
+$p$ & Number of radii in the terminal grid. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:grid]{p.~\pageref*{nt:grid}}}\\
+$s_j$ & Terminal grid radius $r2^{-j}$. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:grid]{p.~\pageref*{nt:grid}}}\\
+$Z=4p$ &
+Penalty choice for the transport estimate &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:grid]{p.~\pageref*{nt:grid}}}\\
+
+$K_0$ &
+Closed initial half stripe of a selected color &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:stripe]{p.~\pageref*{nt:stripe}}}\\
+
+$a_g(x)$ &
+Average of the terminal color $g$ in the test ball &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:average]{p.~\pageref*{nt:average}}}\\
+$a_{f_1}(x)$ & Average of the first terminal color & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:average]{p.~\pageref*{nt:average}}}\\
+$E_\theta$ &
+Centers where both terminal fractions are at least $\theta$ &
+\mbox{\S\ref{sec:evolution}} &
+\mbox{\hyperref[nt:Et]{p.~\pageref*{nt:Et}}}\\
+$\mu_{g,x}$ & Conditional sampling measure at $x$ for color $g$. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$k$ & Number of prices exceeding $1/2$ at the sampled point. & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:remaining]{p.~\pageref*{nt:remaining}}}\\
+$E$ &
+Coefficient energy in the finite convolution check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}}\\
+
+$Q$ &
+Squared norm of the different-line convolution in that check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}}\\
+$Q^2$ & Squared convolution energy. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:finitepowers]{p.~\pageref*{nt:finitepowers}}}\\
+$E^4$ & Fourth power of the coefficient energy. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:finitepowers]{p.~\pageref*{nt:finitepowers}}}\\
+$m$ & Number of occupied lines in the finite check. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}}\\
+$m^3$ & Cubed occupied-line count in the comparison. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:finitepowers]{p.~\pageref*{nt:finitepowers}}}\\
+$s$ &
+Integer scale of the local geometric check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$t$ &
+Normal distance from the first point to the comparison point &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$k$ &
+Remaining normal distance in the geometric check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$h$ &
+Tangential displacement in the geometric check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$a$ &
+First coordinate of the competitor offset &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$b$ &
+Second coordinate of the competitor offset &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+
+$j$ &
+Four times the price in the geometric check &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+$t+k$ & Total normal displacement. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+$j/4$ & Competitor price. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:tuple]{p.~\pageref*{nt:tuple}}}\\
+$a^2$ & Squared first offset component. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:offsetsq]{p.~\pageref*{nt:offsetsq}}}\\
+$b^2$ & Squared second offset component. & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:offsetsq]{p.~\pageref*{nt:offsetsq}}}\\
+$D_0$ &
+Squared length of the competitor offset &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:excess]{p.~\pageref*{nt:excess}}}\\
+
+$R_+$ &
+Positive excess in the geometric comparison. &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:excess]{p.~\pageref*{nt:excess}}}\\
+$R_+^2$ & Squared positive excess in the local comparison & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:localpowers]{p.~\pageref*{nt:localpowers}}}\\
+$t^2$ & Squared normal distance to the comparison point & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:localpowers]{p.~\pageref*{nt:localpowers}}}\\
+$h^2$ & Squared tangential displacement in the finite check & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:localpowers]{p.~\pageref*{nt:localpowers}}}\\
+$s^2$ & Squared integer scale in the finite check & \mbox{\S\ref{sec:checks}} & \mbox{\hyperref[nt:localpowers]{p.~\pageref*{nt:localpowers}}}\\
+\addlinespace[2pt]
+$\tilde u$ & Velocity of the cited superexponential mixing construction & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[nt:utilde]{p.~\pageref*{nt:utilde}}}\\
+$\tilde u_*$ & Spatial Fej\'er mean of $\tilde u$ & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[nt:fejer]{p.~\pageref*{nt:fejer}}}\\
+$\kappa$ & Bound for the number of support points on a line & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+$\omega$ & Exponent assumed in the incidence lemma & \mbox{\S\ref{sec:open}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}}\\
+\end{longtable}
+
+\end{document}

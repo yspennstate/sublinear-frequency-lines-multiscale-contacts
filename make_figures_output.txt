@@ -1,0 +1,15 @@
+panel 0: variation summed over the shears = 0
+panel 2: variation summed over the shears = 4
+panel 4: variation summed over the shears = 8
+panel 6: variation summed over the shears = 12
+m   ||R||/sum|c|^2
+(2,1.0000)
+(4,1.4142)
+(8,2.1213)
+(16,3.1225)
+(32,4.5139)
+(64,6.4566)
+(128,9.1839)
+(256,13.0258)
+(512,18.4482)
+(1024,26.1088)
